@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>number-grounding-check: does every number trace to the books?</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d2228; --mute:#5e6670; --line:#e2e4e7; --green:#d6f2dd; --greenb:#1f8a3e; --amber:#fdecc8; --amberb:#b26b00; --red:#fbd5d5; --redb:#c62828; --sel:#fff3a6; --accent:#2346d6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:14px 20px 10px; border-bottom:1px solid var(--line); background:var(--card); }
+  h1 { font-size:18px; margin:0 0 2px; }
+  h1 code { font-size:17px; }
+  .sub { color:var(--mute); margin:0; }
+  .badges span { display:inline-block; font-size:11px; padding:1px 7px; border-radius:10px; background:#eef0f3; color:#39414a; margin:6px 4px 0 0; }
+  .badges span.warn { background:#fff0d6; color:#7a4a00; font-weight:600; }
+  main { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:14px; padding:14px 20px; }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; min-width:0; }
+  h2 { font-size:14px; margin:0 0 8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .tag { font-size:11px; font-weight:700; letter-spacing:.04em; color:#7a4a00; background:#fff0d6; border-radius:4px; padding:1px 6px; }
+  .tabs button, .examples button { font:inherit; font-size:12px; border:1px solid var(--line); background:#f3f4f6; padding:3px 9px; border-radius:5px; cursor:pointer; margin:0 4px 6px 0; }
+  .tabs button.on, .examples button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding:3px 6px; border-bottom:1px solid #eff0f2; text-align:right; white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  th { font-weight:600; color:var(--mute); position:sticky; top:0; background:var(--card); }
+  td.d1 { padding-left:18px; } td.d2 { padding-left:32px; } td.d3 { padding-left:46px; }
+  tr.top td { font-weight:600; }
+  td.num { cursor:default; border-radius:3px; }
+  td.num.hl { background:var(--sel); outline:2px solid #e0c200; }
+  .scroll { max-height:520px; overflow:auto; }
+  textarea { width:100%; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border:1px solid var(--line); border-radius:6px; padding:8px; resize:vertical; }
+  #answer { min-height:130px; font-family:inherit; font-size:14px; }
+  #json { min-height:420px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+  .btn { font:inherit; font-weight:600; background:var(--accent); color:#fff; border:0; border-radius:6px; padding:7px 16px; cursor:pointer; }
+  .btn.ghost { background:#eef0f3; color:var(--ink); font-weight:500; }
+  .hint { color:var(--mute); font-size:12px; }
+  #rendered { border:1px solid var(--line); border-radius:6px; padding:10px; line-height:1.9; white-space:pre-wrap; min-height:60px; background:#fcfcfb; }
+  mark { padding:1px 3px; border-radius:3px; cursor:pointer; color:inherit; border-bottom:2px solid; }
+  mark.exact, mark.rounded { background:var(--green); border-color:var(--greenb); }
+  mark.derived { background:var(--amber); border-color:var(--amberb); }
+  mark.untraced, mark.period_mismatch { background:var(--red); border-color:var(--redb); }
+  mark.sel { outline:2px solid var(--ink); }
+  .summary { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; font-size:12px; }
+  .summary span { padding:2px 8px; border-radius:10px; }
+  .s-g { background:var(--green); } .s-a { background:var(--amber); } .s-r { background:var(--red); }
+  ol#results { padding-left:0; list-style:none; margin:6px 0 0; }
+  ol#results li { border:1px solid var(--line); border-left:5px solid; border-radius:6px; padding:6px 9px; margin:0 0 6px; cursor:pointer; font-size:12.5px; }
+  ol#results li.exact, ol#results li.rounded { border-left-color:var(--greenb); }
+  ol#results li.derived { border-left-color:var(--amberb); }
+  ol#results li.untraced, ol#results li.period_mismatch { border-left-color:var(--redb); }
+  ol#results li.sel { background:#fffbe0; }
+  .st { font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.03em; margin-right:6px; }
+  li.exact .st, li.rounded .st { color:var(--greenb); } li.derived .st { color:var(--amberb); } li.untraced .st, li.period_mismatch .st { color:var(--redb); }
+  .raw { font-weight:600; font-variant-numeric: tabular-nums; }
+  .note { font-size:12px; color:var(--mute); margin-top:4px; }
+  footer { padding:6px 20px 24px; color:var(--mute); font-size:12px; }
+  footer p { margin:4px 0; }
+  .legend mark { cursor:default; }
+  .err { color:var(--redb); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><code>number-grounding-check</code>: does every number in the assistant's answer trace to the client's books?</h1>
+  <p class="sub">Paste or edit an AI answer, press <b>Check</b>. Each number is extracted, normalised (£/€/$, k/m/bn, %, brackets) and traced to a source cell, a rounding of one, or a simple derivation. Anything else is flagged.</p>
+  <div class="badges"><span class="warn">SYNTHETIC sample data</span><span>Unofficial. Not affiliated with Codat</span><span>Runs offline in your browser</span><span>No API key, no network calls</span><span>Deterministic, no LLM in the checker</span></div>
+</header>
+<main>
+  <section class="card" aria-label="Source books">
+    <h2>Source books <span class="tag">SYNTHETIC</span> <span id="coname" class="hint"></span></h2>
+    <div class="tabs" id="tabs">
+      <button data-tab="pl" class="on">Profit &amp; loss</button><button data-tab="bs">Balance sheet</button><button data-tab="inv">Invoices</button><button data-tab="json">JSON (editable)</button>
+    </div>
+    <div id="tab-pl" class="scroll"></div>
+    <div id="tab-bs" class="scroll" hidden></div>
+    <div id="tab-inv" class="scroll" hidden></div>
+    <div id="tab-json" hidden>
+      <textarea id="json" spellcheck="false" aria-label="Source JSON"></textarea>
+      <div class="row"><button class="btn ghost" id="applyJson">Use this JSON</button><button class="btn ghost" id="resetJson">Reset sample</button><span id="jsonErr" class="err"></span></div>
+    </div>
+    <p class="note">Shape modelled on the public Codat Accounting API schemas (profit and loss report, balance sheet, report lines, invoices). Fictional company and figures, made up for this demo.</p>
+  </section>
+  <section class="card" aria-label="Assistant answer">
+    <h2>Assistant answer</h2>
+    <div class="examples" id="examples"></div>
+    <textarea id="answer" aria-label="AI answer to check"></textarea>
+    <div class="row"><button class="btn" id="check">Check</button><span class="hint">Ctrl/Cmd + Enter. Click a number to see the source cell(s) on the left.</span></div>
+    <div class="legend hint"><mark class="exact">exact / rounded</mark> <mark class="derived">derivable, verify</mark> <mark class="untraced">untraced or wrong period</mark></div>
+    <div class="summary" id="summary"></div>
+    <div id="rendered" aria-live="polite"></div>
+    <ol id="results"></ol>
+  </section>
+</main>
+<footer>
+  <p>How it decides: exact match first; then rounding at the precision shown (£2.21m = ±£5k); then the same figure in another period (flagged as wrong period); then derivations within one report or across periods of the same line (sum, difference, ratio, share, % change, pp change, invoice totals). Direction words ("fell", "up") must agree with the sign of a change. Dates, years, FY/Q labels, invoice numbers and durations are not treated as amounts.</p>
+  <p>Limits: numbers written as words ("four") are not checked; a derivable number is amber, not green, because a coincidental derivation is possible; period checks use the nearest year mention in the sentence.</p>
+  <p>Eval results, source and tests are in the repository. Unofficial. Not affiliated with Codat. Synthetic sample data only. Built on 2026-12-25.</p>
+</footer>
+<script>
+/*
+ * number-grounding-check: deterministic checker that every number in an AI answer
+ * traces back to the source financial data.
+ * Runs unchanged in the browser (window.Grounding) and in Node (require).
+ * MIT licence. No dependencies, no network.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Grounding = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // ------------------------------------------------------------------ helpers
+  const EPS = 1e-9;
+  const CURRENCY = { '£': 'GBP', '$': 'USD', 'US$': 'USD', '€': 'EUR', GBP: 'GBP', USD: 'USD', EUR: 'EUR', POUNDS: 'GBP', EUROS: 'EUR', DOLLARS: 'USD' };
+  const SYMBOL = { GBP: '£', USD: '$', EUR: '€' };
+  const SCALE = { k: 1e3, thousand: 1e3, m: 1e6, mn: 1e6, million: 1e6, b: 1e9, bn: 1e9, billion: 1e9 };
+  const MONTHS = 'jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?';
+  const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function fmt(v, maxDp) {
+    if (v === null || v === undefined || !isFinite(v)) return String(v);
+    const dp = maxDp === undefined ? (Math.abs(v - Math.round(v)) < 0.005 ? 0 : 2) : maxDp;
+    const s = Math.abs(v).toFixed(dp).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (v < 0 ? '-' : '') + s;
+  }
+  function fmtKind(v, kind, currency) {
+    if (kind === 'percent') return fmt(v, 2) + '%';
+    if (kind === 'pp') return fmt(v, 2) + 'pp';
+    if (kind === 'ratio') return fmt(v, 2) + 'x';
+    if (kind === 'count') return String(v);
+    return (currency && SYMBOL[currency] ? (v < 0 ? '-' + SYMBOL[currency] + fmt(-v) : SYMBOL[currency] + fmt(v)) : fmt(v));
+  }
+  function yearOf(d) { const m = /^(\d{4})/.exec(String(d || '')); return m ? +m[1] : null; }
+  function yearsBetween(a, b) {
+    const ya = yearOf(a), yb = yearOf(b); const out = [];
+    if (ya && yb) for (let y = Math.min(ya, yb); y <= Math.max(ya, yb); y++) out.push(y);
+    else if (ya || yb) out.push(ya || yb);
+    return out;
+  }
+  function dateLabel(d) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ''));
+    return m ? `${+m[3]} ${MONTH_NAMES[+m[2] - 1]} ${m[1]}` : String(d);
+  }
+  function humanize(key) { return key.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase()); }
+  function sentenceBounds(text) {
+    // sentence = split on . ! ? followed by whitespace, or on newlines; decimals are not split
+    const bounds = []; let start = 0; const re = /[.!?](?=\s)|\n/g; let m;
+    while ((m = re.exec(text))) { bounds.push([start, m.index + 1]); start = m.index + 1; }
+    bounds.push([start, text.length]);
+    return bounds;
+  }
+  function sentenceOf(bounds, pos) { for (const b of bounds) if (pos >= b[0] && pos < b[1]) return b; return bounds[bounds.length - 1]; }
+
+  // ------------------------------------------------------------- date / period
+  const DATE_PATTERNS = [
+    { re: /\b(\d{4})-(\d{2})-(\d{2})(?:T[\d:.]+Z?)?\b/g, year: (m) => +m[1] },
+    { re: /\b\d{1,2}\/\d{1,2}\/(\d{4}|\d{2})\b/g, year: (m) => normYear(m[1]) },
+    { re: new RegExp(`\\b\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?(?:${MONTHS})\\.?,?\\s+(\\d{4})\\b`, 'gi'), year: (m) => +m[1] },
+    { re: new RegExp(`\\b(?:${MONTHS})\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+(\\d{4})\\b`, 'gi'), year: (m) => +m[1] },
+    { re: new RegExp(`\\b(?:${MONTHS})\\.?\\s+(\\d{4})\\b`, 'gi'), year: (m) => +m[1] },
+    { re: new RegExp(`\\b\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?(?:${MONTHS})\\b`, 'gi'), year: () => null },
+    { re: new RegExp(`\\b(?:${MONTHS})\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?\\b`, 'gi'), year: () => null },
+    { re: /\bFY\s?'?(\d{4}|\d{2})(?:\s?[\/-]\s?(\d{4}|\d{2}))?\b/gi, year: (m) => normYear(m[1]) },
+    { re: /\b[QH][1-4]\s?(?:FY\s?)?'?(\d{4}|\d{2})?\b/gi, year: (m) => (m[1] ? normYear(m[1]) : null) },
+    { re: /\b(\d{4})\s?\/\s?(\d{2})\b/g, year: (m) => +m[1] },
+    { re: /(?<![£$€\d,.\-])\b(19[5-9]\d|20\d{2})\b(?!\s?[,.]\d|\s?(?:%|k\b|m\b|bn\b|mn\b|million|billion|thousand|per\s?cent|percent))/gi, year: (m) => +m[1] },
+  ];
+  function normYear(s) { const n = +s; return s.length === 2 ? 2000 + n : n; }
+  const PRIOR_RE = /\b(?:prior|previous|preceding)\s+(?:financial\s+|fiscal\s+)?year\b|\bthe\s+year\s+before\b|\ba\s+year\s+(?:earlier|before|ago)\b|\byear[- ]earlier\b/gi;
+
+  function findDates(text) {
+    const spans = [];
+    for (const p of DATE_PATTERNS) {
+      p.re.lastIndex = 0; let m;
+      while ((m = p.re.exec(text))) {
+        const s = m.index, e = m.index + m[0].length;
+        if (spans.some((x) => s < x.end && e > x.start)) continue;
+        spans.push({ start: s, end: e, text: m[0], year: p.year(m), relative: null });
+      }
+    }
+    PRIOR_RE.lastIndex = 0; let m;
+    while ((m = PRIOR_RE.exec(text))) spans.push({ start: m.index, end: m.index + m[0].length, text: m[0], year: null, relative: 'prior', noMask: true });
+    return spans.sort((a, b) => a.start - b.start);
+  }
+
+  // ------------------------------------------------------------ number extraction
+  const NUM_RE = new RegExp(
+    String.raw`(?<![\p{L}\p{N}_\-\/.:#])` +
+    String.raw`(\()?` +
+    String.raw`([-−+]\s?)?` +
+    String.raw`(US\$|£|\$|€|(?:GBP|USD|EUR)\s?)?\s?` +
+    String.raw`([-−])?` +
+    String.raw`(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{1,3}(?:\.\d{3})+,\d{1,2}(?!\d)|\d+(?:\.\d+)?|\.\d+)` +
+    String.raw`(?:\s?(bn|mn|m|k|b|million|billion|thousand)(?![\p{L}\p{N}]))?` +
+    String.raw`(?:\s?(GBP|USD|EUR|pounds|euros|dollars)(?![\p{L}]))?` +
+    String.raw`(?:\s?(%|per\s?cent|percent|percentage\s+points?|pp|bps|basis\s+points?|x|times)(?![\p{L}\p{N}]))?` +
+    String.raw`(\))?`,
+    'giu');
+  const DURATION_RE = /^\s?-?\s?(?:days?|weeks?|months?|years?|yrs?|hours?|hrs?|minutes?|mins?|quarters?)\b/i;
+
+  /**
+   * Extract every amount-like number from text. Dates, years, periods (FY25, Q3),
+   * invoice numbers, ordinals and durations ("30 days") are not returned.
+   */
+  function extractNumbers(text) {
+    text = String(text || '');
+    const dates = findDates(text);
+    let masked = text.split('');
+    for (const d of dates) if (!d.noMask) for (let i = d.start; i < d.end; i++) masked[i] = ' ';
+    masked = masked.join('');
+    const out = [];
+    NUM_RE.lastIndex = 0; let m;
+    while ((m = NUM_RE.exec(masked))) {
+      if (!m[5]) continue;
+      let [full, lpar, sign1, cur, sign2, body, scaleWord, curWord, unit, rpar] = m;
+      let start = m.index, end = m.index + full.length;
+      // trim whitespace swallowed at the edges
+      while (/\s/.test(text[end - 1])) end--;
+      while (/\s/.test(text[start])) start++;
+      // an unmatched paren is punctuation, not a negative marker
+      if (lpar && !rpar) { lpar = undefined; start += 1; while (/\s/.test(text[start])) start++; }
+      if (rpar && !lpar) { rpar = undefined; end -= 1; }
+      // list markers: "1. Salaries" / "2) Rent" at the start of a line
+      if (!cur && !scaleWord && !unit && !lpar && /^\d{1,2}$/.test(body) && /(^|\n)[ \t]*$/.test(text.slice(0, start)) && /^[.)]\s/.test(text.slice(end))) continue;
+      const next = masked[end] || '';
+      if (/[\p{L}\p{N}]/u.test(next)) continue; // "3rd", "10am", "1.2.3"
+      if (!scaleWord && !curWord && !unit && DURATION_RE.test(masked.slice(end))) continue;
+      if (/^-\s?[A-Za-z]/.test(masked.slice(end)) && !unit && !scaleWord) continue; // "12-month"
+      if (sign1 && sign1.trim() === '+' && !unit) sign1 = undefined;
+
+      let numStr = body;
+      if (/^\d{1,3}(?:\.\d{3})+,\d{1,2}$/.test(body)) numStr = body.replace(/\./g, '').replace(',', '.');
+      else numStr = body.replace(/,/g, '');
+      const n = parseFloat(numStr);
+      if (!isFinite(n)) continue;
+      const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
+      let trailingZeros = 0;
+      if (!decimals) { const ip = numStr.replace(/^0+(?=\d)/, ''); const tz = /0+$/.exec(ip); trailingZeros = tz && ip !== '0' ? tz[0].length : 0; trailingZeros = Math.max(0, Math.min(trailingZeros, ip.length - 2)); }
+      const scaleKey = scaleWord ? scaleWord.toLowerCase() : null;
+      const scale = scaleKey ? SCALE[scaleKey] : 1;
+      const unitKey = unit ? unit.toLowerCase().replace(/\s+/g, ' ') : null;
+      let kind;
+      let value = n * scale;
+      let precision = (decimals ? Math.pow(10, -decimals) : Math.pow(10, trailingZeros)) * scale;
+      if (unitKey) {
+        if (unitKey === '%' || /^per ?cent$|^percent$/.test(unitKey)) kind = 'percent';
+        else if (unitKey === 'pp' || unitKey.startsWith('percentage')) kind = 'pp';
+        else if (unitKey === 'bps' || unitKey.startsWith('basis')) { kind = 'pp'; value = n / 100; precision = precision / 100; }
+        else kind = 'ratio';
+      } else if (cur || curWord || scaleKey) kind = 'amount';
+      else if (!decimals && !body.includes(',') && n < 1000) kind = 'count';
+      else kind = 'number';
+      const currency = cur ? CURRENCY[cur.trim().toUpperCase()] || CURRENCY[cur.trim()] : curWord ? CURRENCY[curWord.toUpperCase()] : null;
+      // a minus sign is a hard sign; brackets are a soft one ("INV-1041 (£48,960)" is an aside)
+      const minus = !!((sign1 && /[-−]/.test(sign1)) || sign2);
+      const bracketed = !!(lpar && rpar);
+      const negative = minus || bracketed;
+      const positive = !!(sign1 && sign1.trim() === '+');
+      out.push({
+        raw: text.slice(start, end), start, end, kind, currency,
+        value: negative ? -value : value, abs: Math.abs(value), precision,
+        explicitSign: minus ? -1 : positive ? 1 : 0, bracketed,
+      });
+    }
+    return out;
+  }
+
+  // ------------------------------------------------------------------ source facts
+  const PL_KEYS = ['income', 'costOfSales', 'grossProfit', 'expenses', 'netOperatingProfit', 'otherIncome', 'otherExpenses', 'netOtherIncome', 'netProfit'];
+  const BS_KEYS = ['assets', 'liabilities', 'netAssets', 'equity'];
+  const COST_SECTIONS = new Set(['costOfSales', 'expenses', 'otherExpenses', 'liabilities']);
+  const INV_FIELDS = ['subTotal', 'totalTaxAmount', 'totalDiscount', 'totalAmount', 'amountDue'];
+
+  function buildFacts(src) {
+    const facts = []; const counts = [];
+    const add = (f) => { f.id = 'f' + facts.length; f.kind = f.kind || 'amount'; facts.push(f); return f; };
+    const handled = new Set(['_notice', 'company', 'asOf']);
+
+    function walkLine(line, ctx, pathNames, depth, parentKey) {
+      if (!line || typeof line !== 'object') return;
+      const key = [ctx.stmt, ctx.section].concat(pathNames.slice(1)).join('/');
+      if (typeof line.value === 'number') {
+        add({ value: line.value, label: line.name || humanize(pathNames[pathNames.length - 1]), path: `${ctx.stmtLabel} ${ctx.period} › ${pathNames.join(' › ')}`,
+          group: ctx.group, lineKey: key, parentKey, depth, section: ctx.section, years: ctx.years, period: ctx.period, sortDate: ctx.sortDate, currency: ctx.currency, stmt: ctx.stmt });
+      }
+      for (const it of line.items || []) walkLine(it, ctx, pathNames.concat(it.name || it.accountId || '?'), depth + 1, key);
+    }
+
+    const pl = src.profitAndLoss;
+    if (pl && Array.isArray(pl.reports)) {
+      handled.add('profitAndLoss');
+      pl.reports.forEach((r, i) => {
+        const fy = /-01-01/.test(r.fromDate || '') && /-12-31/.test(r.toDate || '') && yearOf(r.fromDate) === yearOf(r.toDate);
+        const period = fy ? 'FY' + yearOf(r.toDate) : `${dateLabel(r.fromDate)} to ${dateLabel(r.toDate)}`;
+        for (const k of PL_KEYS) {
+          const ctx = { stmt: 'pl', stmtLabel: 'P&L', group: 'pl:' + i, section: k, years: yearsBetween(r.fromDate, r.toDate), period, sortDate: r.toDate, currency: pl.currency || src.currency || null };
+          if (typeof r[k] === 'number') add({ value: r[k], label: humanize(k), path: `P&L ${period} › ${humanize(k)}`, group: ctx.group, lineKey: 'pl/' + k, parentKey: null, depth: 0, section: k, years: ctx.years, period, sortDate: r.toDate, currency: ctx.currency, stmt: 'pl' });
+          else if (r[k]) walkLine(r[k], ctx, [r[k].name || humanize(k)], 0, null);
+        }
+      });
+    }
+    const bs = src.balanceSheet;
+    if (bs && Array.isArray(bs.reports)) {
+      handled.add('balanceSheet');
+      bs.reports.forEach((r, i) => {
+        const period = 'at ' + dateLabel(r.date);
+        for (const k of BS_KEYS) {
+          const ctx = { stmt: 'bs', stmtLabel: 'Balance sheet', group: 'bs:' + i, section: k, years: yearsBetween(r.date, r.date), period, sortDate: r.date, currency: bs.currency || src.currency || null };
+          if (typeof r[k] === 'number') add({ value: r[k], label: humanize(k), path: `Balance sheet ${period} › ${humanize(k)}`, group: ctx.group, lineKey: 'bs/' + k, parentKey: null, depth: 0, section: k, years: ctx.years, period, sortDate: r.date, currency: ctx.currency, stmt: 'bs' });
+          else if (r[k]) walkLine(r[k], ctx, [r[k].name || humanize(k)], 0, null);
+        }
+      });
+    }
+    const invList = src.invoices && (Array.isArray(src.invoices) ? src.invoices : src.invoices.results);
+    if (Array.isArray(invList)) {
+      handled.add('invoices');
+      const asOf = src.asOf || null;
+      invList.forEach((inv) => {
+        const who = inv.customerRef && inv.customerRef.companyName ? inv.customerRef.companyName : '';
+        // balances are stated as of `asOf`, so that year is a valid period for an invoice too
+        const years = [...new Set([yearOf(inv.issueDate), yearOf(inv.dueDate), yearOf(inv.paidOnDate), yearOf(asOf)].filter(Boolean))];
+        for (const fld of INV_FIELDS) {
+          if (typeof inv[fld] !== 'number') continue;
+          add({ value: inv[fld], label: `${inv.invoiceNumber || inv.id} ${who} ${humanize(fld)}`.trim(), path: `Invoice ${inv.invoiceNumber || inv.id} (${who}) › ${fld}`,
+            group: 'inv', record: inv.invoiceNumber || inv.id, field: fld, years, period: inv.invoiceNumber || inv.id, currency: inv.currency || null, stmt: 'inv',
+            overdue: !!(asOf && inv.dueDate && inv.dueDate.slice(0, 10) < asOf.slice(0, 10) && inv.amountDue > 0), open: inv.amountDue > 0, status: inv.status, customer: who });
+        }
+      });
+      const yrs = [...new Set(invList.flatMap((i) => [yearOf(i.issueDate), yearOf(i.dueDate)]).filter(Boolean))];
+      const cnt = (label, n) => counts.push({ id: 'c' + counts.length, kind: 'count', value: n, label, path: `Invoices › count of ${label}`, years: yrs, period: 'invoices', group: 'inv', stmt: 'inv' });
+      cnt('all invoices', invList.length);
+      const byStatus = {};
+      for (const i of invList) byStatus[i.status] = (byStatus[i.status] || 0) + 1;
+      for (const s in byStatus) cnt(`${s} invoices`, byStatus[s]);
+      cnt('open invoices (amountDue > 0)', invList.filter((i) => i.amountDue > 0).length);
+      if (asOf) cnt(`overdue invoices at ${dateLabel(asOf)}`, invList.filter((i) => i.amountDue > 0 && i.dueDate && i.dueDate.slice(0, 10) < asOf.slice(0, 10)).length);
+      const byCust = {};
+      for (const i of invList) { const c = (i.customerRef && i.customerRef.companyName) || '?'; byCust[c] = (byCust[c] || 0) + 1; }
+      for (const c in byCust) cnt(`invoices for ${c}`, byCust[c]);
+    }
+    // generic fallback: any other numbers in the document
+    function walkGeneric(obj, pathArr, top) {
+      if (typeof obj === 'number') { add({ value: obj, label: pathArr[pathArr.length - 1], path: pathArr.join(' › '), group: 'g:' + top, lineKey: 'g/' + pathArr.join('/'), years: [], period: top, currency: null, stmt: 'generic' }); return; }
+      if (Array.isArray(obj)) obj.forEach((x, i) => walkGeneric(x, pathArr.concat('[' + i + ']'), top));
+      else if (obj && typeof obj === 'object') for (const k in obj) walkGeneric(obj[k], pathArr.concat(k), top);
+    }
+    for (const k in src) if (!handled.has(k)) walkGeneric(src[k], [k], k);
+    return { facts, counts };
+  }
+
+  // ------------------------------------------------------------- derived figures
+  function buildDerived(facts) {
+    const out = [];
+    const D = (value, kind, op, operands, family, text) => {
+      if (!isFinite(value)) return;
+      const yrs = [...new Set(operands.flatMap((f) => f.years || []))];
+      out.push({ value, kind, op, operands: operands.map((f) => f.id), family, years: yrs, currency: kind === 'amount' ? operands[0].currency : null, text });
+    };
+    const L = (f) => `${f.label} (${f.period})`;
+    const byGroup = {};
+    for (const f of facts) (byGroup[f.group] = byGroup[f.group] || []).push(f);
+
+    // 1. period-over-period change of the same line (P&L and balance sheet)
+    for (const stmt of ['pl', 'bs']) {
+      const groups = Object.keys(byGroup).filter((g) => g.startsWith(stmt + ':'))
+        .sort((a, b) => String(byGroup[b][0].sortDate).localeCompare(String(byGroup[a][0].sortDate)));
+      for (let i = 0; i < groups.length; i++) for (let j = i + 1; j < groups.length; j++) {
+        const later = byGroup[groups[i]], earlier = byGroup[groups[j]];
+        const eMap = new Map(earlier.map((f) => [f.lineKey, f]));
+        const incL = later.find((f) => f.lineKey === 'pl/income'), incE = earlier.find((f) => f.lineKey === 'pl/income');
+        for (const a of later) {
+          const b = eMap.get(a.lineKey); if (!b) continue;
+          D(a.value - b.value, 'amount', 'change', [a, b], 'change', `${fmt(a.value)} − ${fmt(b.value)} = ${fmt(a.value - b.value)}: change in ${a.label}, ${b.period} → ${a.period}`);
+          if (b.value !== 0) { const p = (a.value - b.value) / Math.abs(b.value) * 100; D(p, 'percent', 'pctChange', [a, b], 'change', `(${fmt(a.value)} − ${fmt(b.value)}) ÷ ${fmt(Math.abs(b.value))} = ${fmt(p, 2)}%: % change in ${a.label}, ${b.period} → ${a.period}`); }
+          if (b.value !== 0) { const r = a.value / b.value; D(r, 'ratio', 'ratio', [a, b], 'change', `${fmt(a.value)} ÷ ${fmt(b.value)} = ${fmt(r, 2)}x: ${a.label} ${a.period} vs ${b.period}`); }
+          if (stmt === 'pl' && incL && incE && incL.value && incE.value && a !== incL) {
+            const pp = (a.value / incL.value - b.value / incE.value) * 100;
+            D(pp, 'pp', 'marginChange', [a, incL, b, incE], 'change', `${fmt(a.value / incL.value * 100, 2)}% − ${fmt(b.value / incE.value * 100, 2)}% = ${fmt(pp, 2)}pp: change in ${a.label} as % of income`);
+          }
+        }
+      }
+    }
+    // 2. within one report: shares, ratios, sums, differences
+    for (const g in byGroup) {
+      const fs = byGroup[g];
+      if (g.startsWith('pl:') || g.startsWith('bs:')) {
+        const byKey = new Map(fs.map((f) => [f.lineKey, f]));
+        const income = fs.find((f) => f.lineKey === 'pl/income');
+        const key = fs.filter((f) => (f.depth || 0) <= (g.startsWith('bs:') ? 1 : 0));
+        for (const f of fs) {
+          if (income && f !== income && income.value) D(f.value / income.value * 100, 'percent', 'share', [f, income], 'within', `${fmt(f.value)} ÷ ${fmt(income.value)} = ${fmt(f.value / income.value * 100, 2)}%: ${f.label} as % of income (${f.period})`);
+          const parent = f.parentKey && byKey.get(f.parentKey);
+          if (parent && parent.value && parent !== income) D(f.value / parent.value * 100, 'percent', 'share', [f, parent], 'within', `${fmt(f.value)} ÷ ${fmt(parent.value)} = ${fmt(f.value / parent.value * 100, 2)}%: ${f.label} as % of ${parent.label} (${f.period})`);
+        }
+        for (const a of key) for (const b of fs) {
+          if (a === b || !b.value) continue;
+          D(a.value / b.value, 'ratio', 'ratio', [a, b], 'within', `${fmt(a.value)} ÷ ${fmt(b.value)} = ${fmt(a.value / b.value, 2)}x: ${a.label} ÷ ${b.label} (${a.period})`);
+          if (g.startsWith('bs:') && key.includes(b)) D(a.value / b.value * 100, 'percent', 'ratio', [a, b], 'within', `${fmt(a.value)} ÷ ${fmt(b.value)} = ${fmt(a.value / b.value * 100, 2)}%: ${a.label} as % of ${b.label} (${a.period})`);
+        }
+        // sums and differences: siblings (same parent line) always; headline lines only
+        // when the combination is meaningful (costs + costs, income/assets minus costs/liabilities)
+        const side = (f) => (COST_SECTIONS.has(f.section) || f.section === 'equity' ? 'minus' : 'plus');
+        for (let i = 0; i < fs.length; i++) for (let j = i + 1; j < fs.length; j++) {
+          const a = fs[i], b = fs[j];
+          const siblings = a.parentKey && a.parentKey === b.parentKey;
+          const bothKey = key.includes(a) && key.includes(b);
+          const doSum = siblings || (bothKey && side(a) === side(b) && (side(a) === 'minus' || g.startsWith('bs:')));
+          const plDiffOk = (f) => g.startsWith('pl:') ? (side(f) === 'minus' || ['income', 'grossProfit', 'otherIncome'].includes(f.section) && f.depth === 0) : (f.section === 'assets' || f.section === 'liabilities');
+          const doDiff = siblings || (bothKey && side(a) !== side(b) && plDiffOk(a) && plDiffOk(b));
+          if (doSum) D(a.value + b.value, 'amount', 'sum', [a, b], 'within', `${fmt(a.value)} + ${fmt(b.value)} = ${fmt(a.value + b.value)}: ${a.label} + ${b.label} (${a.period})`);
+          if (doDiff) {
+            const [x, y] = side(a) === 'minus' && side(b) === 'plus' ? [b, a] : [a, b];
+            D(x.value - y.value, 'amount', 'diff', [x, y], 'within', `${fmt(x.value)} − ${fmt(y.value)} = ${fmt(x.value - y.value)}: ${x.label} − ${y.label} (${x.period})`);
+          }
+        }
+      }
+      if (g === 'inv') {
+        // per-record: amount paid, tax rate
+        const recs = {};
+        for (const f of fs) (recs[f.record] = recs[f.record] || {})[f.field] = f;
+        for (const r in recs) {
+          const x = recs[r];
+          if (x.totalAmount && x.amountDue) D(x.totalAmount.value - x.amountDue.value, 'amount', 'diff', [x.totalAmount, x.amountDue], 'within', `${fmt(x.totalAmount.value)} − ${fmt(x.amountDue.value)} = ${fmt(x.totalAmount.value - x.amountDue.value)}: amount paid on ${r}`);
+          if (x.totalTaxAmount && x.subTotal && x.subTotal.value) D(x.totalTaxAmount.value / x.subTotal.value * 100, 'percent', 'share', [x.totalTaxAmount, x.subTotal], 'within', `${fmt(x.totalTaxAmount.value)} ÷ ${fmt(x.subTotal.value)} = ${fmt(x.totalTaxAmount.value / x.subTotal.value * 100, 2)}%: tax rate on ${r}`);
+        }
+        // subset sums of the same field, same currency (e.g. total overdue)
+        for (const fld of ['amountDue', 'totalAmount']) {
+          const byCur = {};
+          for (const f of fs) if (f.field === fld && f.value) (byCur[f.currency] = byCur[f.currency] || []).push(f);
+          for (const c in byCur) {
+            const arr = byCur[c].slice(0, 12);
+            for (let mask = 1; mask < (1 << arr.length); mask++) {
+              const pick = arr.filter((_, i) => mask & (1 << i));
+              if (pick.length < 2) continue;
+              const v = pick.reduce((s, f) => s + f.value, 0);
+              D(Math.round(v * 100) / 100, 'amount', 'sum', pick, 'within', `${pick.map((f) => fmt(f.value)).join(' + ')} = ${fmt(v)}: sum of ${fld} on ${pick.map((f) => f.record).join(', ')}`);
+            }
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  // ------------------------------------------------------------------- context
+  function periodContext(text, nums, dates) {
+    const bounds = sentenceBounds(text);
+    const bound = new Map(); // date index -> number index
+    dates.forEach((d, di) => {
+      // a period right after a number via a preposition belongs to that number ("£1.84m in 2024")
+      let best = -1;
+      nums.forEach((n, ni) => {
+        const gap = text.slice(n.end, d.start);
+        if (n.end <= d.start && /^\s*(?:,\s*)?(?:in|for|during|at|as\s+at|as\s+of|by|of|over|from|on|vs\.?|versus|compared\s+(?:with|to))?\s*(?:the\s+)?(?:year\s+(?:to|ended|ending)\s+|full\s+year\s+|financial\s+year\s+)?$/i.test(gap) && gap.length <= 32) best = ni;
+      });
+      // "(2024: £169,806)": a period followed by a colon belongs to the next number
+      if (best < 0 && /^\s*:/.test(text.slice(d.end))) {
+        const ni = nums.findIndex((n) => n.start >= d.end && /^\s*:\s*$/.test(text.slice(d.end, n.start)));
+        if (ni >= 0) best = ni;
+      }
+      if (best >= 0) bound.set(di, best);
+    });
+    return nums.map((n, ni) => {
+      const sb = sentenceOf(bounds, n.start);
+      const inSent = dates.map((d, di) => ({ d, di })).filter(({ d }) => d.start >= sb[0] && d.end <= sb[1]);
+      let pick = inSent.find(({ di }) => bound.get(di) === ni);
+      // "£2.21m and £345,756 in FY2024": a list shares the period bound to its last item
+      for (let k = ni; !pick && k + 1 < nums.length && /^\s*(?:,|and|or|&|,\s*and)\s*$/i.test(text.slice(nums[k].end, nums[k + 1].start)); k++) {
+        pick = inSent.find(({ di }) => bound.get(di) === k + 1);
+      }
+      if (!pick) {
+        const before = inSent.filter(({ d, di }) => d.end <= n.start && !bound.has(di)).pop();
+        const after = inSent.find(({ d, di }) => d.start >= n.end && !bound.has(di) && !nums.some((o) => o !== n && o.start >= n.end && o.end <= d.start));
+        pick = before || after;
+      }
+      if (!pick) return null;
+      const d = pick.d;
+      if (d.relative === 'prior') {
+        const abs = inSent.filter((x) => x.d.year).map((x) => x.d.year);
+        return { text: d.text, relative: 'prior', year: abs.length ? Math.max(...abs) - 1 : null };
+      }
+      if (!d.year) return null;
+      // "rose from £1.84m to £2.21m in FY2025": the "from" figure is the opening (prior-period) value
+      const opening = bound.get(pick.di) !== ni && /\bfrom\s*$/i.test(text.slice(Math.max(0, n.start - 8), n.start)) && /^\s*to\b/i.test(text.slice(n.end));
+      return opening ? { text: d.text, year: d.year, alsoYear: d.year - 1 } : { text: d.text, year: d.year };
+    });
+  }
+
+  const UP_RE = /\b(?:up|rose|rise|rising|risen|increase[sd]?|increasing|grew|grow|grown|growth|higher|improved?|ahead|gain(?:ed)?|jump(?:ed)?|climb(?:ed)?)\b/gi;
+  const DOWN_RE = /\b(?:down|fell|fall|falling|fallen|decrease[sd]?|decreasing|declin\w*|dropp?(?:ed)?|lower|reduc\w*|shr[ai]nk\w*|contract\w*|weaker|worse|loss)\b/gi;
+  function directionBefore(text, sb, pos) {
+    const win = text.slice(Math.max(sb[0], pos - 40), pos);
+    let up = -1, down = -1, m;
+    UP_RE.lastIndex = 0; while ((m = UP_RE.exec(win))) up = m.index;
+    DOWN_RE.lastIndex = 0; while ((m = DOWN_RE.exec(win))) down = m.index;
+    if (up < 0 && down < 0) return 0;
+    return up > down ? 1 : -1;
+  }
+
+  // -------------------------------------------------------------------- check
+  const COMPAT = {
+    amount: ['amount'], number: ['amount', 'ratio'], count: ['count', 'amount'],
+    percent: ['percent'], pp: ['pp'], ratio: ['ratio'],
+  };
+
+  function prepare(source) {
+    const { facts, counts } = buildFacts(source);
+    const derived = buildDerived(facts);
+    const byId = new Map(facts.concat(counts).map((f) => [f.id, f]));
+    return { facts, counts, derived, byId, source };
+  }
+
+  function within(n, v) { return Math.abs(n.abs - Math.abs(v)) <= n.precision / 2 + 1e-6; }
+
+  /**
+   * Check every number in `answer` against `source` (or a prepared index).
+   * status: exact | rounded | derived | period_mismatch | untraced
+   */
+  function check(answer, source, opts) {
+    opts = opts || {};
+    const idx = source && source.facts && source.derived ? source : prepare(source);
+    const text = String(answer || '');
+    const nums = extractNumbers(text);
+    const dates = findDates(text);
+    const ctx = periodContext(text, nums, dates);
+    const bounds = sentenceBounds(text);
+    const items = nums.map((n, i) => {
+      const period = ctx[i];
+      const allowed = COMPAT[n.kind] || ['amount'];
+      const periodOk = (yrs) => !period || !period.year || !yrs || !yrs.length || yrs.includes(period.year) || (period.alsoYear && yrs.includes(period.alsoYear));
+      const curOk = (c) => !n.currency || !c || n.currency === c;
+      const signOk = (f) => {
+        if (!n.explicitSign || !f.value) return true;
+        if (Math.sign(f.value) === n.explicitSign) return true;
+        return n.explicitSign < 0 && COST_SECTIONS.has(f.section);
+      };
+      // direct matches
+      const pool = allowed.includes('count') ? idx.facts.concat(idx.counts) : idx.facts;
+      const direct = [];
+      for (const f of pool) {
+        if (!allowed.includes(f.kind)) continue;
+        if (n.kind === 'count' && f.kind === 'amount' && !within(n, f.value)) continue;
+        const exact = Math.abs(n.abs - Math.abs(f.value)) < 0.005;
+        if (!exact && !within(n, f.value)) continue;
+        direct.push({ f, exact, cur: curOk(f.currency), sign: signOk(f), per: periodOk(f.years) });
+      }
+      const sbn = sentenceOf(bounds, n.start);
+      const near = (text.slice(Math.max(sbn[0], n.start - 60), n.start) + ' ' + text.slice(n.end, Math.min(sbn[1], n.end + 30))).toLowerCase();
+      const labelScore = (f) => (f.label || '').toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3 && near.includes(w)).length;
+      const rank = (a, b) => (b.exact - a.exact) || (labelScore(b.f) - labelScore(a.f));
+      const good = direct.filter((d) => d.cur && d.sign && d.per).sort(rank);
+      const base = { raw: n.raw, start: n.start, end: n.end, kind: n.kind, value: n.value, currency: n.currency, precision: n.precision, period: period ? period.text : null };
+      const src = (f) => ({ id: f.id, path: f.path, label: f.label, period: f.period, value: f.value });
+      if (good.length) {
+        const g = good[0];
+        const st = g.exact ? 'exact' : 'rounded';
+        const others = good.length > 1 ? ` (${good.length - 1} other cell${good.length > 2 ? 's' : ''} also match)` : '';
+        return Object.assign(base, { status: st, sources: good.slice(0, 5).map((d) => src(d.f)),
+          explanation: g.exact ? `Exact match: ${g.f.path} = ${fmtKind(g.f.value, g.f.kind, g.f.currency)}${others}`
+            : `Matches after rounding: ${g.f.path} = ${fmtKind(g.f.value, g.f.kind, g.f.currency)}, which rounds to ${n.raw} (±${fmt(n.precision / 2)})${others}` });
+      }
+      const wrongPeriod = direct.filter((d) => d.cur && d.sign && !d.per).sort(rank);
+      if (wrongPeriod.length) {
+        const g = wrongPeriod[0];
+        return Object.assign(base, { status: 'period_mismatch', sources: wrongPeriod.slice(0, 3).map((d) => src(d.f)),
+          explanation: `Wrong period: ${n.raw} matches ${g.f.path} (${g.f.period}), but the answer ties it to ${period.text}${period.relative ? ` (= ${period.year})` : ''}.` });
+      }
+      // derived
+      const dir = directionBefore(text, sentenceOf(bounds, n.start), n.start);
+      const dgood = [], dbad = [];
+      for (const d of idx.derived) {
+        if (!allowed.includes(d.kind)) continue;
+        if (!within(n, d.value)) continue;
+        if (!curOk(d.currency)) continue;
+        if (d.family === 'change') {
+          const sgn = n.explicitSign || dir;
+          if (sgn && d.value && Math.sign(d.value) !== sgn) continue;
+        }
+        (periodOk(d.years) ? dgood : dbad).push(d);
+      }
+      const dScore = (d) => d.operands.reduce((s, id) => s + labelScore(idx.byId.get(id)), 0);
+      const opPref = { pctChange: 3, change: 3, share: 2, sum: 1, diff: 1, ratio: 1, marginChange: 2 };
+      const dRank = (a, b) => (dScore(b) - dScore(a)) || ((opPref[b.op] || 0) - (opPref[a.op] || 0)) || (Math.abs(n.abs - Math.abs(a.value)) - Math.abs(n.abs - Math.abs(b.value)));
+      if (dgood.length) {
+        dgood.sort(dRank);
+        const d = dgood[0];
+        return Object.assign(base, { status: 'derived', sources: d.operands.map((id) => src(idx.byId.get(id))), derivation: d.text,
+          explanation: `Derivable: ${d.text}${dgood.length > 1 ? ` (${dgood.length} candidate derivations; verify the intended one)` : ''}` });
+      }
+      if (dbad.length && period && period.year) {
+        dbad.sort(dRank);
+        const d = dbad[0];
+        return Object.assign(base, { status: 'period_mismatch', sources: d.operands.map((id) => src(idx.byId.get(id))), derivation: d.text,
+          explanation: `Wrong period: ${n.raw} is derivable only for another period (${d.text}), but the answer ties it to ${period.text}${period.relative ? ` (= ${period.year})` : ''}.` });
+      }
+      // untraced: say why, and what it is closest to
+      const curMismatch = direct.find((d) => !d.cur);
+      const signMismatch = direct.find((d) => d.cur && !d.sign);
+      let why = 'No source cell or simple derivation (sum, difference, ratio, % change) matches';
+      if (curMismatch) why = `Currency differs: value matches ${curMismatch.f.path} = ${fmtKind(curMismatch.f.value, 'amount', curMismatch.f.currency)}, but the answer says ${n.currency}`;
+      else if (signMismatch) why = `Sign differs: magnitude matches ${signMismatch.f.path} = ${fmt(signMismatch.f.value)}, but the answer shows it as ${n.explicitSign < 0 ? 'negative' : 'positive'}`;
+      let closest = null;
+      if (!curMismatch && !signMismatch) {
+        const cands = idx.facts.filter((f) => allowed.includes(f.kind)).concat(idx.derived.filter((d) => allowed.includes(d.kind) && d.family === 'change'));
+        for (const c of cands) {
+          const rel = Math.abs(n.abs - Math.abs(c.value)) / Math.max(Math.abs(c.value), 1e-9);
+          if (!closest || rel < closest.rel) closest = { c, rel };
+        }
+      }
+      const hint = closest && closest.rel < 0.25 ? `. Closest: ${closest.c.path || closest.c.text} = ${fmtKind(closest.c.value, closest.c.kind, closest.c.currency)} (${fmt(closest.rel * 100, 1)}% away)` : '';
+      return Object.assign(base, { status: 'untraced', sources: curMismatch ? [src(curMismatch.f)] : signMismatch ? [src(signMismatch.f)] : [], explanation: `UNTRACED. ${why}${hint}.` });
+    });
+    const summary = { total: items.length };
+    for (const s of ['exact', 'rounded', 'derived', 'period_mismatch', 'untraced']) summary[s] = items.filter((x) => x.status === s).length;
+    summary.flagged = summary.untraced + summary.period_mismatch;
+    return { items, summary };
+  }
+
+  const COLOR = { exact: 'green', rounded: 'green', derived: 'amber', period_mismatch: 'red', untraced: 'red' };
+  return { extractNumbers, findDates, buildFacts, buildDerived, prepare, check, fmt, COLOR, version: '0.1.0' };
+});
+</script>
+<script>
+(function () {
+  'use strict';
+  const SAMPLE = {"_notice":"SYNTHETIC SAMPLE DATA. Fictional company and figures, made up for this demo. Not real customer data. Shape modelled on the public Codat Accounting API schemas.","company":{"id":"synthetic-0001","name":"Larkfield Ceramics Ltd (SYNTHETIC)"},"asOf":"2026-01-15","profitAndLoss":{"reportBasis":"Accrual","currency":"GBP","reports":[{"fromDate":"2025-01-01T00:00:00","toDate":"2025-12-31T00:00:00","income":{"name":"Income","value":2214295,"items":[{"accountId":"4000","name":"Sales - Wholesale","value":1642380,"items":[]},{"accountId":"4010","name":"Sales - Online","value":571915,"items":[]}]},"costOfSales":{"name":"Cost of Sales","value":1005405,"items":[{"accountId":"5000","name":"Materials","value":612440,"items":[]},{"accountId":"5010","name":"Direct Labour","value":318760,"items":[]},{"accountId":"5020","name":"Freight & Carriage","value":74205,"items":[]}]},"grossProfit":1208890,"expenses":{"name":"Expenses","value":723218,"items":[{"accountId":"6000","name":"Salaries - Admin","value":402150,"items":[]},{"accountId":"6100","name":"Rent & Rates","value":96000,"items":[]},{"accountId":"6200","name":"Marketing","value":58730,"items":[]},{"accountId":"6300","name":"Software & IT","value":31486,"items":[]},{"accountId":"6400","name":"Utilities","value":44912,"items":[]},{"accountId":"6500","name":"Depreciation","value":62300,"items":[]},{"accountId":"6600","name":"Professional Fees","value":27640,"items":[]}]},"netOperatingProfit":485672,"otherIncome":{"name":"Other Income","value":3214,"items":[{"accountId":"7000","name":"Interest Received","value":3214,"items":[]}]},"otherExpenses":{"name":"Other Expenses","value":143130,"items":[{"accountId":"8000","name":"Interest Paid","value":38950,"items":[]},{"accountId":"8500","name":"Corporation Tax","value":104180,"items":[]}]},"netOtherIncome":-139916,"netProfit":345756},{"fromDate":"2024-01-01T00:00:00","toDate":"2024-12-31T00:00:00","income":{"name":"Income","value":1835865,"items":[{"accountId":"4000","name":"Sales - Wholesale","value":1398210,"items":[]},{"accountId":"4010","name":"Sales - Online","value":437655,"items":[]}]},"costOfSales":{"name":"Cost of Sales","value":901935,"items":[{"accountId":"5000","name":"Materials","value":541980,"items":[]},{"accountId":"5010","name":"Direct Labour","value":290115,"items":[]},{"accountId":"5020","name":"Freight & Carriage","value":69840,"items":[]}]},"grossProfit":933930,"expenses":{"name":"Expenses","value":669270,"items":[{"accountId":"6000","name":"Salaries - Admin","value":371400,"items":[]},{"accountId":"6100","name":"Rent & Rates","value":96000,"items":[]},{"accountId":"6200","name":"Marketing","value":41260,"items":[]},{"accountId":"6300","name":"Software & IT","value":27918,"items":[]},{"accountId":"6400","name":"Utilities","value":51377,"items":[]},{"accountId":"6500","name":"Depreciation","value":58900,"items":[]},{"accountId":"6600","name":"Professional Fees","value":22415,"items":[]}]},"netOperatingProfit":264660,"otherIncome":{"name":"Other Income","value":1876,"items":[{"accountId":"7000","name":"Interest Received","value":1876,"items":[]}]},"otherExpenses":{"name":"Other Expenses","value":96730,"items":[{"accountId":"8000","name":"Interest Paid","value":41320,"items":[]},{"accountId":"8500","name":"Corporation Tax","value":55410,"items":[]}]},"netOtherIncome":-94854,"netProfit":169806}]},"balanceSheet":{"currency":"GBP","reports":[{"date":"2025-12-31T00:00:00","assets":{"name":"Assets","value":1285675,"items":[{"name":"Current Assets","value":809625,"items":[{"accountId":"1200","name":"Cash at Bank","value":286540,"items":[]},{"accountId":"1100","name":"Trade Debtors","value":318725,"items":[]},{"accountId":"1001","name":"Stock","value":204360,"items":[]}]},{"name":"Fixed Assets","value":476050,"items":[{"accountId":"0030","name":"Plant & Machinery","value":412800,"items":[]},{"accountId":"0050","name":"Motor Vehicles","value":63250,"items":[]}]}]},"liabilities":{"name":"Liabilities","value":747575,"items":[{"name":"Current Liabilities","value":328825,"items":[{"accountId":"2100","name":"Trade Creditors","value":176430,"items":[]},{"accountId":"2200","name":"VAT Liability","value":48215,"items":[]},{"accountId":"2300","name":"Corporation Tax","value":104180,"items":[]}]},{"name":"Long Term Liabilities","value":418750,"items":[{"accountId":"2400","name":"Bank Loan","value":418750,"items":[]}]}]},"netAssets":538100,"equity":{"name":"Equity","value":538100,"items":[{"accountId":"3000","name":"Share Capital","value":10000,"items":[]},{"accountId":"3200","name":"Retained Earnings","value":528100,"items":[]}]}},{"date":"2024-12-31T00:00:00","assets":{"name":"Assets","value":1129975,"items":[{"name":"Current Assets","value":620275,"items":[{"accountId":"1200","name":"Cash at Bank","value":154920,"items":[]},{"accountId":"1100","name":"Trade Debtors","value":276410,"items":[]},{"accountId":"1001","name":"Stock","value":188945,"items":[]}]},{"name":"Fixed Assets","value":509700,"items":[{"accountId":"0030","name":"Plant & Machinery","value":438100,"items":[]},{"accountId":"0050","name":"Motor Vehicles","value":71600,"items":[]}]}]},"liabilities":{"name":"Liabilities","value":747297,"items":[{"name":"Current Liabilities","value":259797,"items":[{"accountId":"2100","name":"Trade Creditors","value":162880,"items":[]},{"accountId":"2200","name":"VAT Liability","value":41507,"items":[]},{"accountId":"2300","name":"Corporation Tax","value":55410,"items":[]}]},{"name":"Long Term Liabilities","value":487500,"items":[{"accountId":"2400","name":"Bank Loan","value":487500,"items":[]}]}]},"netAssets":382678,"equity":{"name":"Equity","value":382678,"items":[{"accountId":"3000","name":"Share Capital","value":10000,"items":[]},{"accountId":"3200","name":"Retained Earnings","value":372678,"items":[]}]}}]},"invoices":{"results":[{"id":"inv-1029","invoiceNumber":"INV-1029","customerRef":{"id":"cust-02","companyName":"Copperleaf Hotels Ltd"},"issueDate":"2025-09-02","dueDate":"2025-10-02","paidOnDate":"2025-10-20","currency":"GBP","subTotal":22587,"totalTaxAmount":4517.4,"totalAmount":27104.4,"amountDue":0,"status":"Paid"},{"id":"inv-1041","invoiceNumber":"INV-1041","customerRef":{"id":"cust-01","companyName":"Brightwater Interiors Ltd"},"issueDate":"2025-10-06","dueDate":"2025-11-05","currency":"GBP","subTotal":40800,"totalTaxAmount":8160,"totalAmount":48960,"amountDue":48960,"status":"Submitted"},{"id":"inv-1047","invoiceNumber":"INV-1047","customerRef":{"id":"cust-02","companyName":"Copperleaf Hotels Ltd"},"issueDate":"2025-11-12","dueDate":"2025-12-12","currency":"GBP","subTotal":19513,"totalTaxAmount":3902.6,"totalAmount":23415.6,"amountDue":13415.6,"status":"PartiallyPaid"},{"id":"inv-1052","invoiceNumber":"INV-1052","customerRef":{"id":"cust-03","companyName":"Meridian Home Stores plc"},"issueDate":"2025-12-01","dueDate":"2025-12-31","currency":"GBP","subTotal":51060,"totalTaxAmount":10212,"totalAmount":61272,"amountDue":61272,"status":"Submitted"},{"id":"inv-1058","invoiceNumber":"INV-1058","customerRef":{"id":"cust-04","companyName":"Atelier Lumen SARL"},"issueDate":"2025-12-10","dueDate":"2026-01-09","currency":"EUR","subTotal":18450,"totalTaxAmount":0,"totalAmount":18450,"amountDue":18450,"status":"Submitted"},{"id":"inv-1063","invoiceNumber":"INV-1063","customerRef":{"id":"cust-01","companyName":"Brightwater Interiors Ltd"},"issueDate":"2026-01-05","dueDate":"2026-02-04","currency":"GBP","subTotal":29900,"totalTaxAmount":5980,"totalAmount":35880,"amountDue":35880,"status":"Submitted"}]}};
+  const EXAMPLES = [{"title":"1. Clean answer","answer":"Larkfield's revenue rose to £2.21m in FY2025, up 20.6% from £1.84m in FY2024. Gross margin improved to 54.6% (FY2024: 50.9%), a 3.7pp gain, and operating profit reached £485,672. Net profit more than doubled to £345,756. At 31 December 2025 cash at bank was £286.5k, the bank loan was down £68,750 to £418,750, and the current ratio was 2.46x. Interest cover was 12.5x in FY2025."},{"title":"2. Planted errors: rounding, % change, invented","answer":"FY2025 revenue was £2.3m, 17.1% higher than FY2024. Gross profit came in at £1,208,890 and marketing spend was £71,400. Utilities rose 12.6% on 2024. Total overdue receivables are £142,097.60."},{"title":"3. Planted errors: swapped periods","answer":"In FY2025 revenue was £1.84m and net profit was £169,806, compared with £2.21m and £345,756 in FY2024. Cash at 31 December 2025 was £154,920, up from £286,540 a year earlier."},{"title":"4. Invoices: currency and counts","answer":"As of 15 January 2026, 4 invoices are overdue: INV-1041 (£48,960), INV-1047 (£13,415.60 still outstanding of £23,415.60), INV-1052 (£61,272) and INV-1058 (£18,450). The three sterling invoices total £123,647.60. Brightwater Interiors has 2 open invoices worth £84,840."}];
+  const G = window.Grounding;
+  let books = SAMPLE, idx = G.prepare(books), last = null, selected = -1;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = (v) => G.fmt(v);
+
+  function renderBooks() {
+    $('coname').textContent = (books.company && books.company.name ? books.company.name : '') + (books.asOf ? ' · invoices as of ' + books.asOf : '');
+    for (const stmt of ['pl', 'bs']) {
+      const facts = idx.facts.filter((f) => f.stmt === stmt);
+      const groups = [...new Set(facts.map((f) => f.group))];
+      const rows = []; const seen = new Map();
+      for (const f of facts) {
+        if (!seen.has(f.lineKey)) { seen.set(f.lineKey, { f, cells: {} }); rows.push(seen.get(f.lineKey)); }
+        seen.get(f.lineKey).cells[f.group] = f;
+      }
+      const head = groups.map((g) => '<th>' + esc(facts.find((f) => f.group === g).period) + '</th>').join('');
+      const ccy = stmt === 'pl' ? (books.profitAndLoss && books.profitAndLoss.currency) : (books.balanceSheet && books.balanceSheet.currency);
+      $('tab-' + stmt).innerHTML = facts.length ? '<table><thead><tr><th>Line (' + esc(ccy || '') + ')</th>' + head + '</tr></thead><tbody>' + rows.map((r) =>
+        '<tr class="' + (r.f.depth ? '' : 'top') + '"><td class="d' + Math.min(r.f.depth || 0, 3) + '">' + esc(r.f.label) + '</td>' +
+        groups.map((g) => { const c = r.cells[g]; return c ? '<td class="num" data-fid="' + c.id + '">' + money(c.value) + '</td>' : '<td></td>'; }).join('') + '</tr>').join('') + '</tbody></table>'
+        : '<p class="hint">No ' + (stmt === 'pl' ? 'profit and loss' : 'balance sheet') + ' reports in this JSON.</p>';
+    }
+    const inv = idx.facts.filter((f) => f.stmt === 'inv');
+    const recs = {}; for (const f of inv) (recs[f.record] = recs[f.record] || { f, by: {} }).by[f.field] = f;
+    const list = (books.invoices && (Array.isArray(books.invoices) ? books.invoices : books.invoices.results)) || [];
+    const meta = {}; for (const i of list) meta[i.invoiceNumber || i.id] = i;
+    const fields = ['subTotal', 'totalTaxAmount', 'totalAmount', 'amountDue'];
+    $('tab-inv').innerHTML = Object.keys(recs).length ? '<table><thead><tr><th>Invoice</th><th>Customer</th><th>Issued</th><th>Due</th><th>Ccy</th><th>Sub-total</th><th>Tax</th><th>Total</th><th>Amount due</th><th>Status</th></tr></thead><tbody>' +
+      Object.keys(recs).map((r) => { const m = meta[r] || {}; const x = recs[r];
+        return '<tr><td>' + esc(r) + '</td><td style="text-align:left">' + esc((m.customerRef && m.customerRef.companyName) || '') + '</td><td>' + esc((m.issueDate || '').slice(0, 10)) + '</td><td>' + esc((m.dueDate || '').slice(0, 10)) + '</td><td>' + esc(m.currency || '') + '</td>' +
+          fields.map((k) => x.by[k] ? '<td class="num" data-fid="' + x.by[k].id + '">' + money(x.by[k].value) + '</td>' : '<td></td>').join('') + '<td>' + esc(m.status || '') + '</td></tr>'; }).join('') +
+      '</tbody></table><p class="note">Counts the checker also knows: ' + idx.counts.map((c) => esc(c.label) + ' = ' + c.value).join('; ') + '.</p>'
+      : '<p class="hint">No invoices in this JSON.</p>';
+  }
+
+  function showTab(t) {
+    for (const b of document.querySelectorAll('#tabs button')) b.classList.toggle('on', b.dataset.tab === t);
+    for (const k of ['pl', 'bs', 'inv', 'json']) $('tab-' + k).hidden = k !== t;
+  }
+
+  function run() {
+    const text = $('answer').value;
+    const t0 = performance.now();
+    last = G.check(text, idx);
+    const ms = performance.now() - t0;
+    const it = last.items, s = last.summary;
+    let html = '', pos = 0;
+    it.forEach((x, i) => { html += esc(text.slice(pos, x.start)) + '<mark class="' + x.status + '" data-i="' + i + '" title="' + esc(x.explanation) + '">' + esc(text.slice(x.start, x.end)) + '</mark>'; pos = x.end; });
+    html += esc(text.slice(pos));
+    $('rendered').innerHTML = html || '<span class="hint">Nothing to check.</span>';
+    $('summary').innerHTML = '<span class="s-g">' + (s.exact + s.rounded) + ' traced</span><span class="s-a">' + s.derived + ' derivable</span><span class="s-r">' + s.flagged + ' flagged</span><span class="hint">' + s.total + ' numbers · ' + ms.toFixed(1) + ' ms</span>';
+    const label = { exact: 'exact', rounded: 'rounded', derived: 'derivable', untraced: 'untraced', period_mismatch: 'wrong period' };
+    $('results').innerHTML = it.map((x, i) => '<li class="' + x.status + '" data-i="' + i + '"><span class="st">' + label[x.status] + '</span><span class="raw">' + esc(x.raw) + '</span>' + (x.period ? ' <span class="hint">[period: ' + esc(x.period) + ']</span>' : '') + '<div>' + esc(x.explanation) + '</div></li>').join('');
+    select(-1);
+  }
+
+  function select(i) {
+    selected = i;
+    for (const el of document.querySelectorAll('td.num.hl')) el.classList.remove('hl');
+    for (const el of document.querySelectorAll('mark.sel, #results li.sel')) el.classList.remove('sel');
+    if (i < 0 || !last) return;
+    for (const el of document.querySelectorAll('[data-i="' + i + '"]')) el.classList.add('sel');
+    const x = last.items[i]; let firstCell = null;
+    for (const s of x.sources || []) {
+      const el = document.querySelector('td.num[data-fid="' + s.id + '"]');
+      if (el) { el.classList.add('hl'); if (!firstCell) firstCell = el; }
+    }
+    if (firstCell) {
+      const pane = firstCell.closest('.scroll');
+      if (pane && pane.hidden) showTab(pane.id.replace('tab-', ''));
+      firstCell.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }
+
+  function loadExample(k) {
+    for (const b of document.querySelectorAll('#examples button')) b.classList.toggle('on', +b.dataset.k === k);
+    $('answer').value = EXAMPLES[k].answer;
+    run();
+  }
+
+  $('examples').innerHTML = EXAMPLES.map((e, k) => '<button data-k="' + k + '">' + esc(e.title) + '</button>').join('');
+  $('examples').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) loadExample(+b.dataset.k); });
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); });
+  $('check').addEventListener('click', run);
+  $('answer').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
+  document.addEventListener('click', (e) => { const m = e.target.closest('mark[data-i], #results li[data-i]'); if (m) select(+m.dataset.i); });
+  $('json').value = JSON.stringify(SAMPLE, null, 2);
+  $('applyJson').addEventListener('click', () => {
+    try { books = JSON.parse($('json').value); idx = G.prepare(books); $('jsonErr').textContent = ''; renderBooks(); run(); }
+    catch (err) { $('jsonErr').textContent = 'Invalid JSON: ' + err.message; }
+  });
+  $('resetJson').addEventListener('click', () => { books = SAMPLE; idx = G.prepare(books); $('json').value = JSON.stringify(SAMPLE, null, 2); $('jsonErr').textContent = ''; renderBooks(); run(); });
+  renderBooks();
+  const h = /ex=(\d+)/.exec(location.hash);
+  loadExample(h && EXAMPLES[+h[1] - 1] ? +h[1] - 1 : 1);
+  if (/sel=(\d+)/.test(location.hash)) select(+/sel=(\d+)/.exec(location.hash)[1]);
+})();
+</script>
+</body>
+</html>

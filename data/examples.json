@@ -1,0 +1,18 @@
+[
+  {
+    "title": "1. Clean answer",
+    "answer": "Larkfield's revenue rose to £2.21m in FY2025, up 20.6% from £1.84m in FY2024. Gross margin improved to 54.6% (FY2024: 50.9%), a 3.7pp gain, and operating profit reached £485,672. Net profit more than doubled to £345,756. At 31 December 2025 cash at bank was £286.5k, the bank loan was down £68,750 to £418,750, and the current ratio was 2.46x. Interest cover was 12.5x in FY2025."
+  },
+  {
+    "title": "2. Planted errors: rounding, % change, invented",
+    "answer": "FY2025 revenue was £2.3m, 17.1% higher than FY2024. Gross profit came in at £1,208,890 and marketing spend was £71,400. Utilities rose 12.6% on 2024. Total overdue receivables are £142,097.60."
+  },
+  {
+    "title": "3. Planted errors: swapped periods",
+    "answer": "In FY2025 revenue was £1.84m and net profit was £169,806, compared with £2.21m and £345,756 in FY2024. Cash at 31 December 2025 was £154,920, up from £286,540 a year earlier."
+  },
+  {
+    "title": "4. Invoices: currency and counts",
+    "answer": "As of 15 January 2026, 4 invoices are overdue: INV-1041 (£48,960), INV-1047 (£13,415.60 still outstanding of £23,415.60), INV-1052 (£61,272) and INV-1058 (£18,450). The three sterling invoices total £123,647.60. Brightwater Interiors has 2 open invoices worth £84,840."
+  }
+]

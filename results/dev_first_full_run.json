@@ -1,0 +1,313 @@
+{
+  "generated": "2026-12-25T06:15:30.640Z",
+  "checker_version": "0.1.0",
+  "cases": 55,
+  "gold_numbers": 231,
+  "gold_positives_untraced_or_wrong_period": 31,
+  "extraction": {
+    "extracted": 231,
+    "matched_gold": 231,
+    "missed_gold": 0,
+    "spurious": 0,
+    "spurious_flagged_red": 0,
+    "recall": 1,
+    "precision": 1
+  },
+  "flag_red_untraced_or_wrong_period": {
+    "tp": 28,
+    "fp": 3,
+    "fn": 3,
+    "tn": 197,
+    "precision": 0.903,
+    "recall": 0.903,
+    "f1": 0.903
+  },
+  "flag_red_or_amber": {
+    "tp": 31,
+    "fp": 50,
+    "fn": 0,
+    "tn": 150,
+    "precision": 0.383,
+    "recall": 1,
+    "f1": 0.554
+  },
+  "label_accuracy_5_class": 0.97,
+  "colour_accuracy_green_amber_red": 0.974,
+  "confusion_gold_rows_pred_cols": {
+    "exact": {
+      "exact": 112,
+      "rounded": 0,
+      "derived": 0,
+      "period_mismatch": 1,
+      "untraced": 0,
+      "missed": 0
+    },
+    "rounded": {
+      "exact": 0,
+      "rounded": 38,
+      "derived": 0,
+      "period_mismatch": 0,
+      "untraced": 0,
+      "missed": 0
+    },
+    "derived": {
+      "exact": 0,
+      "rounded": 0,
+      "derived": 47,
+      "period_mismatch": 0,
+      "untraced": 2,
+      "missed": 0
+    },
+    "period_mismatch": {
+      "exact": 0,
+      "rounded": 0,
+      "derived": 0,
+      "period_mismatch": 7,
+      "untraced": 1,
+      "missed": 0
+    },
+    "untraced": {
+      "exact": 0,
+      "rounded": 0,
+      "derived": 3,
+      "period_mismatch": 0,
+      "untraced": 20,
+      "missed": 0
+    }
+  },
+  "by_origin": {
+    "handwritten": {
+      "tp": 17,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.944,
+      "recall": 0.895,
+      "f1": 0.919,
+      "cases": 38,
+      "numbers": 72,
+      "positives": 19
+    },
+    "gemini": {
+      "tp": 4,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.667,
+      "recall": 1,
+      "f1": 0.8,
+      "cases": 12,
+      "numbers": 110,
+      "positives": 4
+    },
+    "gemini+planted": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.875,
+      "f1": 0.933,
+      "cases": 5,
+      "numbers": 49,
+      "positives": 8
+    }
+  },
+  "by_category_flag_accuracy": {
+    "derived:change": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "derived:pct-change": {
+      "numbers": 4,
+      "flag_correct": 4
+    },
+    "derived:pp": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "derived:ratios": {
+      "numbers": 3,
+      "flag_correct": 3
+    },
+    "derived:sum": {
+      "numbers": 1,
+      "flag_correct": 1
+    },
+    "error:currency": {
+      "numbers": 1,
+      "flag_correct": 1
+    },
+    "error:direction": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "error:forecast": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "error:invented": {
+      "numbers": 1,
+      "flag_correct": 1
+    },
+    "error:invented-ratio": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "error:invented-total": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "error:mixed-currency-total": {
+      "numbers": 1,
+      "flag_correct": 1
+    },
+    "error:sign": {
+      "numbers": 1,
+      "flag_correct": 1
+    },
+    "error:swapped-periods": {
+      "numbers": 4,
+      "flag_correct": 4
+    },
+    "error:wrong-difference": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "error:wrong-pct-change": {
+      "numbers": 4,
+      "flag_correct": 3
+    },
+    "error:wrong-pp": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "error:wrong-rounding": {
+      "numbers": 3,
+      "flag_correct": 2
+    },
+    "format:approximate": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "format:bare-numbers": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "format:brackets": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "format:currency-code": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "format:dates-not-amounts": {
+      "numbers": 1,
+      "flag_correct": 1
+    },
+    "format:durations": {
+      "numbers": 1,
+      "flag_correct": 1
+    },
+    "format:fy-short": {
+      "numbers": 1,
+      "flag_correct": 1
+    },
+    "format:millions": {
+      "numbers": 5,
+      "flag_correct": 5
+    },
+    "format:percent-words": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "format:plain": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "format:thousands": {
+      "numbers": 2,
+      "flag_correct": 2
+    },
+    "format:unicode-minus": {
+      "numbers": 3,
+      "flag_correct": 3
+    },
+    "gemini:briefing-k": {
+      "numbers": 11,
+      "flag_correct": 11
+    },
+    "gemini:concentration": {
+      "numbers": 7,
+      "flag_correct": 7
+    },
+    "gemini:credit-memo-rounded": {
+      "numbers": 9,
+      "flag_correct": 9
+    },
+    "gemini:debt": {
+      "numbers": 7,
+      "flag_correct": 5
+    },
+    "gemini:growth": {
+      "numbers": 7,
+      "flag_correct": 7
+    },
+    "gemini:interest-cover": {
+      "numbers": 6,
+      "flag_correct": 6
+    },
+    "gemini:invoices": {
+      "numbers": 4,
+      "flag_correct": 4
+    },
+    "gemini:liquidity": {
+      "numbers": 6,
+      "flag_correct": 6
+    },
+    "gemini:net-assets": {
+      "numbers": 9,
+      "flag_correct": 9
+    },
+    "gemini:online-share": {
+      "numbers": 8,
+      "flag_correct": 8
+    },
+    "gemini:overheads": {
+      "numbers": 22,
+      "flag_correct": 22
+    },
+    "gemini:profitability": {
+      "numbers": 14,
+      "flag_correct": 14
+    },
+    "invoices:counts": {
+      "numbers": 5,
+      "flag_correct": 4
+    },
+    "invoices:exact": {
+      "numbers": 3,
+      "flag_correct": 3
+    },
+    "planted:swapped-periods": {
+      "numbers": 7,
+      "flag_correct": 7
+    },
+    "planted:transposed+wrong-rounding": {
+      "numbers": 11,
+      "flag_correct": 11
+    },
+    "planted:transposed-digits": {
+      "numbers": 14,
+      "flag_correct": 14
+    },
+    "planted:wrong-line": {
+      "numbers": 9,
+      "flag_correct": 8
+    },
+    "planted:wrong-period-share+wrong-diff": {
+      "numbers": 8,
+      "flag_correct": 8
+    }
+  },
+  "runtime_ms": 86,
+  "notes": "Positive = gold label untraced or period_mismatch (a number that should be flagged). \"red\" = checker status untraced/period_mismatch. Missed extractions of positives count as false negatives; spurious extractions flagged red count as false positives."
+}

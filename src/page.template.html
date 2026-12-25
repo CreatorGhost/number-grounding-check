@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>number-grounding-check: does every number trace to the books?</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d2228; --mute:#5e6670; --line:#e2e4e7; --green:#d6f2dd; --greenb:#1f8a3e; --amber:#fdecc8; --amberb:#b26b00; --red:#fbd5d5; --redb:#c62828; --sel:#fff3a6; --accent:#2346d6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:14px 20px 10px; border-bottom:1px solid var(--line); background:var(--card); }
+  h1 { font-size:18px; margin:0 0 2px; }
+  h1 code { font-size:17px; }
+  .sub { color:var(--mute); margin:0; }
+  .badges span { display:inline-block; font-size:11px; padding:1px 7px; border-radius:10px; background:#eef0f3; color:#39414a; margin:6px 4px 0 0; }
+  .badges span.warn { background:#fff0d6; color:#7a4a00; font-weight:600; }
+  main { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:14px; padding:14px 20px; }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; min-width:0; }
+  h2 { font-size:14px; margin:0 0 8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .tag { font-size:11px; font-weight:700; letter-spacing:.04em; color:#7a4a00; background:#fff0d6; border-radius:4px; padding:1px 6px; }
+  .tabs button, .examples button { font:inherit; font-size:12px; border:1px solid var(--line); background:#f3f4f6; padding:3px 9px; border-radius:5px; cursor:pointer; margin:0 4px 6px 0; }
+  .tabs button.on, .examples button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding:3px 6px; border-bottom:1px solid #eff0f2; text-align:right; white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  th { font-weight:600; color:var(--mute); position:sticky; top:0; background:var(--card); }
+  td.d1 { padding-left:18px; } td.d2 { padding-left:32px; } td.d3 { padding-left:46px; }
+  tr.top td { font-weight:600; }
+  td.num { cursor:default; border-radius:3px; }
+  td.num.hl { background:var(--sel); outline:2px solid #e0c200; }
+  .scroll { max-height:520px; overflow:auto; }
+  textarea { width:100%; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border:1px solid var(--line); border-radius:6px; padding:8px; resize:vertical; }
+  #answer { min-height:130px; font-family:inherit; font-size:14px; }
+  #json { min-height:420px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+  .btn { font:inherit; font-weight:600; background:var(--accent); color:#fff; border:0; border-radius:6px; padding:7px 16px; cursor:pointer; }
+  .btn.ghost { background:#eef0f3; color:var(--ink); font-weight:500; }
+  .hint { color:var(--mute); font-size:12px; }
+  #rendered { border:1px solid var(--line); border-radius:6px; padding:10px; line-height:1.9; white-space:pre-wrap; min-height:60px; background:#fcfcfb; }
+  mark { padding:1px 3px; border-radius:3px; cursor:pointer; color:inherit; border-bottom:2px solid; }
+  mark.exact, mark.rounded { background:var(--green); border-color:var(--greenb); }
+  mark.derived { background:var(--amber); border-color:var(--amberb); }
+  mark.untraced, mark.period_mismatch { background:var(--red); border-color:var(--redb); }
+  mark.sel { outline:2px solid var(--ink); }
+  .summary { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; font-size:12px; }
+  .summary span { padding:2px 8px; border-radius:10px; }
+  .s-g { background:var(--green); } .s-a { background:var(--amber); } .s-r { background:var(--red); }
+  ol#results { padding-left:0; list-style:none; margin:6px 0 0; }
+  ol#results li { border:1px solid var(--line); border-left:5px solid; border-radius:6px; padding:6px 9px; margin:0 0 6px; cursor:pointer; font-size:12.5px; }
+  ol#results li.exact, ol#results li.rounded { border-left-color:var(--greenb); }
+  ol#results li.derived { border-left-color:var(--amberb); }
+  ol#results li.untraced, ol#results li.period_mismatch { border-left-color:var(--redb); }
+  ol#results li.sel { background:#fffbe0; }
+  .st { font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.03em; margin-right:6px; }
+  li.exact .st, li.rounded .st { color:var(--greenb); } li.derived .st { color:var(--amberb); } li.untraced .st, li.period_mismatch .st { color:var(--redb); }
+  .raw { font-weight:600; font-variant-numeric: tabular-nums; }
+  .note { font-size:12px; color:var(--mute); margin-top:4px; }
+  footer { padding:6px 20px 24px; color:var(--mute); font-size:12px; }
+  footer p { margin:4px 0; }
+  .legend mark { cursor:default; }
+  .err { color:var(--redb); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><code>number-grounding-check</code>: does every number in the assistant's answer trace to the client's books?</h1>
+  <p class="sub">Paste or edit an AI answer, press <b>Check</b>. Each number is extracted, normalised (£/€/$, k/m/bn, %, brackets) and traced to a source cell, a rounding of one, or a simple derivation. Anything else is flagged.</p>
+  <div class="badges"><span class="warn">SYNTHETIC sample data</span><span>Unofficial. Not affiliated with Codat</span><span>Runs offline in your browser</span><span>No API key, no network calls</span><span>Deterministic, no LLM in the checker</span></div>
+</header>
+<main>
+  <section class="card" aria-label="Source books">
+    <h2>Source books <span class="tag">SYNTHETIC</span> <span id="coname" class="hint"></span></h2>
+    <div class="tabs" id="tabs">
+      <button data-tab="pl" class="on">Profit &amp; loss</button><button data-tab="bs">Balance sheet</button><button data-tab="inv">Invoices</button><button data-tab="json">JSON (editable)</button>
+    </div>
+    <div id="tab-pl" class="scroll"></div>
+    <div id="tab-bs" class="scroll" hidden></div>
+    <div id="tab-inv" class="scroll" hidden></div>
+    <div id="tab-json" hidden>
+      <textarea id="json" spellcheck="false" aria-label="Source JSON"></textarea>
+      <div class="row"><button class="btn ghost" id="applyJson">Use this JSON</button><button class="btn ghost" id="resetJson">Reset sample</button><span id="jsonErr" class="err"></span></div>
+    </div>
+    <p class="note">Shape modelled on the public Codat Accounting API schemas (profit and loss report, balance sheet, report lines, invoices). Fictional company and figures, made up for this demo.</p>
+  </section>
+  <section class="card" aria-label="Assistant answer">
+    <h2>Assistant answer</h2>
+    <div class="examples" id="examples"></div>
+    <textarea id="answer" aria-label="AI answer to check"></textarea>
+    <div class="row"><button class="btn" id="check">Check</button><span class="hint">Ctrl/Cmd + Enter. Click a number to see the source cell(s) on the left.</span></div>
+    <div class="legend hint"><mark class="exact">exact / rounded</mark> <mark class="derived">derivable, verify</mark> <mark class="untraced">untraced or wrong period</mark></div>
+    <div class="summary" id="summary"></div>
+    <div id="rendered" aria-live="polite"></div>
+    <ol id="results"></ol>
+  </section>
+</main>
+<footer>
+  <p>How it decides: exact match first; then rounding at the precision shown (£2.21m = ±£5k); then the same figure in another period (flagged as wrong period); then derivations within one report or across periods of the same line (sum, difference, ratio, share, % change, pp change, invoice totals). Direction words ("fell", "up") must agree with the sign of a change. Dates, years, FY/Q labels, invoice numbers and durations are not treated as amounts.</p>
+  <p>Limits: numbers written as words ("four") are not checked; a derivable number is amber, not green, because a coincidental derivation is possible; period checks use the nearest year mention in the sentence.</p>
+  <p>Eval results, source and tests are in the repository. Unofficial. Not affiliated with Codat. Synthetic sample data only. Built on __BUILD_DATE__.</p>
+</footer>
+<script>
+/*__GROUNDING_JS__*/
+</script>
+<script>
+(function () {
+  'use strict';
+  const SAMPLE = /*__BOOKS__*/null;
+  const EXAMPLES = /*__EXAMPLES__*/[];
+  const G = window.Grounding;
+  let books = SAMPLE, idx = G.prepare(books), last = null, selected = -1;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = (v) => G.fmt(v);
+
+  function renderBooks() {
+    $('coname').textContent = (books.company && books.company.name ? books.company.name : '') + (books.asOf ? ' · invoices as of ' + books.asOf : '');
+    for (const stmt of ['pl', 'bs']) {
+      const facts = idx.facts.filter((f) => f.stmt === stmt);
+      const groups = [...new Set(facts.map((f) => f.group))];
+      const rows = []; const seen = new Map();
+      for (const f of facts) {
+        if (!seen.has(f.lineKey)) { seen.set(f.lineKey, { f, cells: {} }); rows.push(seen.get(f.lineKey)); }
+        seen.get(f.lineKey).cells[f.group] = f;
+      }
+      const head = groups.map((g) => '<th>' + esc(facts.find((f) => f.group === g).period) + '</th>').join('');
+      const ccy = stmt === 'pl' ? (books.profitAndLoss && books.profitAndLoss.currency) : (books.balanceSheet && books.balanceSheet.currency);
+      $('tab-' + stmt).innerHTML = facts.length ? '<table><thead><tr><th>Line (' + esc(ccy || '') + ')</th>' + head + '</tr></thead><tbody>' + rows.map((r) =>
+        '<tr class="' + (r.f.depth ? '' : 'top') + '"><td class="d' + Math.min(r.f.depth || 0, 3) + '">' + esc(r.f.label) + '</td>' +
+        groups.map((g) => { const c = r.cells[g]; return c ? '<td class="num" data-fid="' + c.id + '">' + money(c.value) + '</td>' : '<td></td>'; }).join('') + '</tr>').join('') + '</tbody></table>'
+        : '<p class="hint">No ' + (stmt === 'pl' ? 'profit and loss' : 'balance sheet') + ' reports in this JSON.</p>';
+    }
+    const inv = idx.facts.filter((f) => f.stmt === 'inv');
+    const recs = {}; for (const f of inv) (recs[f.record] = recs[f.record] || { f, by: {} }).by[f.field] = f;
+    const list = (books.invoices && (Array.isArray(books.invoices) ? books.invoices : books.invoices.results)) || [];
+    const meta = {}; for (const i of list) meta[i.invoiceNumber || i.id] = i;
+    const fields = ['subTotal', 'totalTaxAmount', 'totalAmount', 'amountDue'];
+    $('tab-inv').innerHTML = Object.keys(recs).length ? '<table><thead><tr><th>Invoice</th><th>Customer</th><th>Issued</th><th>Due</th><th>Ccy</th><th>Sub-total</th><th>Tax</th><th>Total</th><th>Amount due</th><th>Status</th></tr></thead><tbody>' +
+      Object.keys(recs).map((r) => { const m = meta[r] || {}; const x = recs[r];
+        return '<tr><td>' + esc(r) + '</td><td style="text-align:left">' + esc((m.customerRef && m.customerRef.companyName) || '') + '</td><td>' + esc((m.issueDate || '').slice(0, 10)) + '</td><td>' + esc((m.dueDate || '').slice(0, 10)) + '</td><td>' + esc(m.currency || '') + '</td>' +
+          fields.map((k) => x.by[k] ? '<td class="num" data-fid="' + x.by[k].id + '">' + money(x.by[k].value) + '</td>' : '<td></td>').join('') + '<td>' + esc(m.status || '') + '</td></tr>'; }).join('') +
+      '</tbody></table><p class="note">Counts the checker also knows: ' + idx.counts.map((c) => esc(c.label) + ' = ' + c.value).join('; ') + '.</p>'
+      : '<p class="hint">No invoices in this JSON.</p>';
+  }
+
+  function showTab(t) {
+    for (const b of document.querySelectorAll('#tabs button')) b.classList.toggle('on', b.dataset.tab === t);
+    for (const k of ['pl', 'bs', 'inv', 'json']) $('tab-' + k).hidden = k !== t;
+  }
+
+  function run() {
+    const text = $('answer').value;
+    const t0 = performance.now();
+    last = G.check(text, idx);
+    const ms = performance.now() - t0;
+    const it = last.items, s = last.summary;
+    let html = '', pos = 0;
+    it.forEach((x, i) => { html += esc(text.slice(pos, x.start)) + '<mark class="' + x.status + '" data-i="' + i + '" title="' + esc(x.explanation) + '">' + esc(text.slice(x.start, x.end)) + '</mark>'; pos = x.end; });
+    html += esc(text.slice(pos));
+    $('rendered').innerHTML = html || '<span class="hint">Nothing to check.</span>';
+    $('summary').innerHTML = '<span class="s-g">' + (s.exact + s.rounded) + ' traced</span><span class="s-a">' + s.derived + ' derivable</span><span class="s-r">' + s.flagged + ' flagged</span><span class="hint">' + s.total + ' numbers · ' + ms.toFixed(1) + ' ms</span>';
+    const label = { exact: 'exact', rounded: 'rounded', derived: 'derivable', untraced: 'untraced', period_mismatch: 'wrong period' };
+    $('results').innerHTML = it.map((x, i) => '<li class="' + x.status + '" data-i="' + i + '"><span class="st">' + label[x.status] + '</span><span class="raw">' + esc(x.raw) + '</span>' + (x.period ? ' <span class="hint">[period: ' + esc(x.period) + ']</span>' : '') + '<div>' + esc(x.explanation) + '</div></li>').join('');
+    select(-1);
+  }
+
+  function select(i) {
+    selected = i;
+    for (const el of document.querySelectorAll('td.num.hl')) el.classList.remove('hl');
+    for (const el of document.querySelectorAll('mark.sel, #results li.sel')) el.classList.remove('sel');
+    if (i < 0 || !last) return;
+    for (const el of document.querySelectorAll('[data-i="' + i + '"]')) el.classList.add('sel');
+    const x = last.items[i]; let firstCell = null;
+    for (const s of x.sources || []) {
+      const el = document.querySelector('td.num[data-fid="' + s.id + '"]');
+      if (el) { el.classList.add('hl'); if (!firstCell) firstCell = el; }
+    }
+    if (firstCell) {
+      const pane = firstCell.closest('.scroll');
+      if (pane && pane.hidden) showTab(pane.id.replace('tab-', ''));
+      firstCell.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }
+
+  function loadExample(k) {
+    for (const b of document.querySelectorAll('#examples button')) b.classList.toggle('on', +b.dataset.k === k);
+    $('answer').value = EXAMPLES[k].answer;
+    run();
+  }
+
+  $('examples').innerHTML = EXAMPLES.map((e, k) => '<button data-k="' + k + '">' + esc(e.title) + '</button>').join('');
+  $('examples').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) loadExample(+b.dataset.k); });
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); });
+  $('check').addEventListener('click', run);
+  $('answer').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
+  document.addEventListener('click', (e) => { const m = e.target.closest('mark[data-i], #results li[data-i]'); if (m) select(+m.dataset.i); });
+  $('json').value = JSON.stringify(SAMPLE, null, 2);
+  $('applyJson').addEventListener('click', () => {
+    try { books = JSON.parse($('json').value); idx = G.prepare(books); $('jsonErr').textContent = ''; renderBooks(); run(); }
+    catch (err) { $('jsonErr').textContent = 'Invalid JSON: ' + err.message; }
+  });
+  $('resetJson').addEventListener('click', () => { books = SAMPLE; idx = G.prepare(books); $('json').value = JSON.stringify(SAMPLE, null, 2); $('jsonErr').textContent = ''; renderBooks(); run(); });
+  renderBooks();
+  const h = /ex=(\d+)/.exec(location.hash);
+  loadExample(h && EXAMPLES[+h[1] - 1] ? +h[1] - 1 : 1);
+  if (/sel=(\d+)/.test(location.hash)) select(+/sel=(\d+)/.exec(location.hash)[1]);
+})();
+</script>
+</body>
+</html>

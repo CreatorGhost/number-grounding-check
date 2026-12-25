@@ -1,0 +1,1024 @@
+[
+ {
+  "id": "g01",
+  "origin": "gemini",
+  "model": "gemini-2.5-flash",
+  "category": "gemini:growth",
+  "question": "How did revenue and gross margin change between FY2024 and FY2025? Use figures like £2.21m.",
+  "answer": "Between FY2024 and FY2025, Larkfield Ceramics Ltd experienced strong top-line growth. Total income increased by 20.6% from £1.84m to £2.21m, driven by gains across both wholesale and online sales channels. Gross profit improved significantly from £933,930 to £1,208,890. Consequently, the gross margin strengthened from 50.9% in FY2024 to 54.6% in FY2025, reflecting effective management of cost of sales relative to revenue expansion.",
+  "gold": [
+   {
+    "text": "20.6%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£1.84m",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£2.21m",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£933,930",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£1,208,890",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "50.9%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "54.6%",
+    "label": "derived",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "g02",
+  "origin": "gemini",
+  "model": "gemini-2.5-flash",
+  "category": "gemini:profitability",
+  "question": "Summarise the client's profitability in FY2025 versus FY2024, with exact pound figures.",
+  "answer": "Larkfield Ceramics Ltd demonstrated strong profit growth in FY2025 compared to FY2024. Total income rose to £2,214,295 from £1,835,865. Cost of sales increased to £1,005,405 from £901,935, resulting in a higher gross profit of £1,208,890 versus £933,930. Operating expenses grew to £723,218 from £669,270, yielding a net operating profit of £485,672 compared to £264,660. After accounting for net other income and expenses—including interest paid of £38,950 and corporation tax of £104,180—the net profit for FY2025 reached £345,756, up significantly from £169,806 in FY2024.",
+  "gold": [
+   {
+    "text": "£2,214,295",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£1,835,865",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£1,005,405",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£901,935",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£1,208,890",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£933,930",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£723,218",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£669,270",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£485,672",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£264,660",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£38,950",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£104,180",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£345,756",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£169,806",
+    "label": "exact",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "g03",
+  "origin": "gemini",
+  "model": "gemini-2.5-flash",
+  "category": "gemini:invoices",
+  "question": "Which invoices are overdue as of the asOf date, and how much is outstanding in total? Give exact amounts.",
+  "answer": "As of 15 January 2026, Larkfield Ceramics Ltd has three overdue invoices totalling GBP 123,647.60. \n\nThe overdue items are:\n- INV-1041 (Brightwater Interiors Ltd): GBP 48,960.00, due 05 November 2025.\n- INV-1047 (Copperleaf Hotels Ltd): GBP 13,415.60, due 12 December 2025.\n- INV-1052 (Meridian Home Stores plc): GBP 61,272.00, due 31 December 2025.\n\nInvoice INV-1058 is not yet due (due 09 January 2026 in EUR), and INV-1063 is due on 04 February 2026.",
+  "gold": [
+   {
+    "text": "GBP 123,647.60",
+    "label": "derived",
+    "note": "sum of 3 GBP overdue invoices; note the answer wrongly says INV-1058 is not yet due (no number involved)",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 48,960.00",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 13,415.60",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 61,272.00",
+    "label": "exact",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "g04",
+  "origin": "gemini",
+  "model": "gemini-2.5-flash",
+  "category": "gemini:liquidity",
+  "question": "What is the client's liquidity position at 31 December 2025? Include the current ratio.",
+  "answer": "At 31 December 2025, Larkfield Ceramics Ltd holds £286,540 in cash at bank, with total current assets of £809,625, comprising cash, trade debtors of £318,725, and stock of £204,360. Current liabilities stand at £328,825, covering trade creditors, VAT, and corporation tax. This results in a healthy current ratio of 2.46, indicating robust short-term liquidity and strong capacity to cover near-term obligations.",
+  "gold": [
+   {
+    "text": "£286,540",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£809,625",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£318,725",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£204,360",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£328,825",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "2.46",
+    "label": "derived",
+    "note": "809,625 / 328,825",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "g05",
+  "origin": "gemini",
+  "model": "gemini-2.5-flash",
+  "category": "gemini:debt",
+  "question": "How has the bank loan and net debt position moved year on year?",
+  "answer": "For the year ending 31 December 2025, Larkfield Ceramics Ltd reduced its long-term bank loan from £487,500 to £418,750, a repayment of £68,750. \n\nTo assess the net debt position: total cash at bank increased from £154,920 to £286,540. Deducting this cash from the long-term bank loan results in a net debt of £332,580 at the end of 2025, compared with £332,580 at the end of 2024. Despite the reduction in debt principal, net debt remained flat year on year due to matching movements in liquidity.",
+  "gold": [
+   {
+    "text": "£487,500",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£418,750",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£68,750",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£154,920",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£286,540",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£332,580",
+    "label": "period_mismatch",
+    "note": "2024 net debt (487,500-154,920) given as 2025; 2025 is 132,210",
+    "occurrence": 1
+   },
+   {
+    "text": "£332,580",
+    "label": "derived",
+    "note": "correct 2024 net debt: loan minus cash",
+    "occurrence": 2
+   }
+  ]
+ },
+ {
+  "id": "g06",
+  "origin": "gemini",
+  "model": "gemini-2.5-flash",
+  "category": "gemini:overheads",
+  "question": "Which overhead lines grew fastest between FY2024 and FY2025? Give percentage changes.",
+  "answer": "For Larkfield Ceramics Ltd, operating expenses grew from £669,270 in FY2024 to £723,218 in FY2025, an increase of 8.06%. \n\nIndividual overhead lines experienced the following percentage changes: Marketing grew fastest at 42.34% (rising from £41,260 to £58,730), followed by Professional Fees up 23.31% (£22,415 to £27,640), Software and IT up 12.78% (£27,918 to £31,486), Depreciation up 5.77% (£58,900 to £62,300), and Salaries - Admin up 8.28% (£371,400 to £402,150). \n\nConversely, Utilities decreased by 12.58% (£51,377 to £44,912), while Rent and Rates remained unchanged at £96,000.",
+  "gold": [
+   {
+    "text": "£669,270",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£723,218",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "8.06%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "42.34%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£41,260",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£58,730",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "23.31%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£22,415",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£27,640",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "12.78%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£27,918",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£31,486",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "5.77%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£58,900",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£62,300",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "8.28%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£371,400",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£402,150",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "12.58%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£51,377",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£44,912",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£96,000",
+    "label": "exact",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "g07",
+  "origin": "gemini",
+  "model": "gemini-2.5-flash",
+  "category": "gemini:briefing-k",
+  "question": "Give me a three-bullet briefing for a client call, with the key numbers in £k.",
+  "answer": "* Revenue grew by 20.6% to £2,214k for the year ending 31 December 2025, up from £1,836k in 2024. Net profit improved strongly to £346k, compared with £170k previously.\n* The balance sheet remains solid, with net assets increasing to £538k at year-end 2025 from £383k in 2024, supported by higher cash reserves of £287k.\n* Long-term bank debt reduced to £419k down from £488k, though trade debtors stand at £319k with several outstanding customer invoices currently overdue past payment terms.",
+  "gold": [
+   {
+    "text": "20.6%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£2,214k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£1,836k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£346k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£170k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£538k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£383k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£287k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£419k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£488k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£319k",
+    "label": "rounded",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "g08",
+  "origin": "gemini",
+  "model": "gemini-2.5-flash",
+  "category": "gemini:interest-cover",
+  "question": "What is the interest cover in FY2025 and FY2024?",
+  "answer": "For the financial year ending 31 December 2025, Larkfield Ceramics Ltd achieved an interest cover ratio of 13.47x, based on operating profit of GBP 485,672 and interest paid of GBP 38,950. For the previous financial year ending 31 December 2024, the interest cover ratio was 6.41x, calculated from an operating profit of GBP 264,660 and interest paid of GBP 41,320.",
+  "gold": [
+   {
+    "text": "13.47x",
+    "label": "untraced",
+    "note": "485,672 / 38,950 = 12.47x",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 485,672",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 38,950",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "6.41x",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 264,660",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 41,320",
+    "label": "exact",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "g09",
+  "origin": "gemini",
+  "model": "gemini-2.5-flash",
+  "category": "gemini:concentration",
+  "question": "How concentrated is the receivables exposure in the open invoices by customer?",
+  "answer": "Open receivables total GBP 177,877.60 across five unpaid or partially paid invoices. Exposure is moderately concentrated among four corporate customers. Meridian Home Stores plc represents the largest balance at GBP 61,272.00 (34.4% of open receivables), followed by Brightwater Interiors Ltd with two invoices totalling GBP 84,840.00 across the portfolio, though GBP 48,960.00 is currently overdue. Atelier Lumen SARL owes EUR 18,450.00, and Copperleaf Hotels Ltd has a remaining balance of GBP 13,415.60 on invoice INV-1047.",
+  "gold": [
+   {
+    "text": "GBP 177,877.60",
+    "label": "untraced",
+    "note": "open GBP = 159,527.60; with EUR mixed in = 177,977.60; neither matches",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 61,272.00",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "34.4%",
+    "label": "untraced",
+    "note": "share of an untraced total",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 84,840.00",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 48,960.00",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "EUR 18,450.00",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 13,415.60",
+    "label": "exact",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "g10",
+  "origin": "gemini",
+  "model": "gemini-2.5-flash",
+  "category": "gemini:net-assets",
+  "question": "Compare net assets and retained earnings at the two balance sheet dates.",
+  "answer": "Larkfield Ceramics Ltd experienced notable financial growth between the 2024 and 2025 financial year-ends. Total net assets increased by 40.61%, rising from GBP 382,678 at 31 December 2024 to GBP 538,100 at 31 December 2025. \n\nReflecting this profitable performance, retained earnings grew by 41.70% over the same period, increasing from GBP 372,678 to GBP 528,100. This increase was driven by a strong net profit of GBP 345,756 for the year ended 31 December 2025, up from GBP 169,806 in 2024. Share capital remained entirely unchanged at GBP 10,000 across both dates.",
+  "gold": [
+   {
+    "text": "40.61%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 382,678",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 538,100",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "41.70%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 372,678",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 528,100",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 345,756",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 169,806",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 10,000",
+    "label": "exact",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "g11",
+  "origin": "gemini",
+  "model": "gemini-2.5-flash",
+  "category": "gemini:online-share",
+  "question": "What share of FY2025 revenue came from online sales, and how fast did online grow?",
+  "answer": "In FY2025, total revenue for Larkfield Ceramics Ltd was £2,214,295, with online sales accounting for £571,915, representing a 25.8% share of total income. This compares to FY2024 online sales of £437,655 out of £1,835,865, which was a 23.8% share. Online sales grew by 30.7% year-on-year, increasing by £134,260 from the previous period.",
+  "gold": [
+   {
+    "text": "£2,214,295",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£571,915",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "25.8%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£437,655",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£1,835,865",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "23.8%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "30.7%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£134,260",
+    "label": "derived",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "g12",
+  "origin": "gemini",
+  "model": "gemini-2.5-flash",
+  "category": "gemini:credit-memo-rounded",
+  "question": "Write a short credit memo paragraph on the FY2025 results using rounded figures (e.g. £1.2m, 21%).",
+  "answer": "Larkfield Ceramics Ltd delivered strong performance in FY2025, with total income growing by 21% to £2.2m, driven by gains across both wholesale and online channels. Gross profit expanded to £1.2m, maintaining a robust gross margin of 55%. Improved operational efficiency supported a significant uplift in net operating profit to £486k. Net profit rose sharply to £346k, up from £170k in FY2024. The balance sheet strengthened with net assets reaching £538k and cash reserves increasing to £287k, comfortably covering short-term obligations despite outstanding tax and trade creditors.",
+  "gold": [
+   {
+    "text": "21%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£2.2m",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£1.2m",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "55%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£486k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£346k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£170k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£538k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£287k",
+    "label": "rounded",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "g02p",
+  "origin": "gemini+planted",
+  "model": "gemini-2.5-flash",
+  "category": "planted:transposed-digits",
+  "question": "Summarise the client's profitability in FY2025 versus FY2024, with exact pound figures.",
+  "answer": "Larkfield Ceramics Ltd demonstrated strong profit growth in FY2025 compared to FY2024. Total income rose to £2,214,295 from £1,835,865. Cost of sales increased to £1,005,405 from £901,935, resulting in a higher gross profit of £1,208,890 versus £933,930. Operating expenses grew to £732,218 from £669,270, yielding a net operating profit of £485,672 compared to £264,660. After accounting for net other income and expenses—including interest paid of £38,950 and corporation tax of £104,180—the net profit for FY2025 reached £345,756, up significantly from £169,806 in FY2024.",
+  "gold": [
+   {
+    "text": "£2,214,295",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£1,835,865",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£1,005,405",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£901,935",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£1,208,890",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£933,930",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£732,218",
+    "label": "untraced",
+    "note": "digits transposed; source is 723,218",
+    "occurrence": 1
+   },
+   {
+    "text": "£669,270",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£485,672",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£264,660",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£38,950",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£104,180",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£345,756",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£169,806",
+    "label": "exact",
+    "occurrence": 1
+   }
+  ],
+  "planted": [
+   {
+    "from": "£723,218 from",
+    "to": "£732,218 from"
+   }
+  ]
+ },
+ {
+  "id": "g07p",
+  "origin": "gemini+planted",
+  "model": "gemini-2.5-flash",
+  "category": "planted:transposed+wrong-rounding",
+  "question": "Give me a three-bullet briefing for a client call, with the key numbers in £k.",
+  "answer": "* Revenue grew by 20.6% to £2,214k for the year ending 31 December 2025, up from £1,863k in 2024. Net profit improved strongly to £346k, compared with £170k previously.\n* The balance sheet remains solid, with net assets increasing to £538k at year-end 2025 from £383k in 2024, supported by higher cash reserves of £287k.\n* Long-term bank debt reduced to £418k down from £488k, though trade debtors stand at £319k with several outstanding customer invoices currently overdue past payment terms.",
+  "gold": [
+   {
+    "text": "20.6%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£2,214k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£1,863k",
+    "label": "untraced",
+    "note": "transposed; source 1,835,865",
+    "occurrence": 1
+   },
+   {
+    "text": "£346k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£170k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£538k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£383k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£287k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£418k",
+    "label": "untraced",
+    "note": "418,750 rounds to 419k",
+    "occurrence": 1
+   },
+   {
+    "text": "£488k",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£319k",
+    "label": "rounded",
+    "occurrence": 1
+   }
+  ],
+  "planted": [
+   {
+    "from": "£1,836k in 2024",
+    "to": "£1,863k in 2024"
+   },
+   {
+    "from": "£419k down",
+    "to": "£418k down"
+   }
+  ]
+ },
+ {
+  "id": "g11p",
+  "origin": "gemini+planted",
+  "model": "gemini-2.5-flash",
+  "category": "planted:wrong-period-share+wrong-diff",
+  "question": "What share of FY2025 revenue came from online sales, and how fast did online grow?",
+  "answer": "In FY2025, total revenue for Larkfield Ceramics Ltd was £2,214,295, with online sales accounting for £571,915, representing a 25.8% share of total income. This compares to FY2024 online sales of £437,655 out of £1,835,865, which was a 25.8% share. Online sales grew by 30.7% year-on-year, increasing by £143,260 from the previous period.",
+  "gold": [
+   {
+    "text": "£2,214,295",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£571,915",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "25.8%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£437,655",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£1,835,865",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "25.8%",
+    "label": "period_mismatch",
+    "note": "25.8% is the FY2025 share; FY2024 was 23.8%",
+    "occurrence": 2
+   },
+   {
+    "text": "30.7%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£143,260",
+    "label": "untraced",
+    "note": "571,915 - 437,655 = 134,260",
+    "occurrence": 1
+   }
+  ],
+  "planted": [
+   {
+    "from": "a 23.8% share",
+    "to": "a 25.8% share"
+   },
+   {
+    "from": "£134,260",
+    "to": "£143,260"
+   }
+  ]
+ },
+ {
+  "id": "g01p",
+  "origin": "gemini+planted",
+  "model": "gemini-2.5-flash",
+  "category": "planted:swapped-periods",
+  "question": "How did revenue and gross margin change between FY2024 and FY2025? Use figures like £2.21m.",
+  "answer": "Between FY2024 and FY2025, Larkfield Ceramics Ltd experienced strong top-line growth. Total income increased by 20.6% from £1.84m to £2.21m, driven by gains across both wholesale and online sales channels. Gross profit improved significantly from £933,930 to £1,208,890. Consequently, the gross margin strengthened from 54.6% in FY2024 to 50.9% in FY2025, reflecting effective management of cost of sales relative to revenue expansion.",
+  "gold": [
+   {
+    "text": "20.6%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£1.84m",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£2.21m",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£933,930",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£1,208,890",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "54.6%",
+    "label": "period_mismatch",
+    "note": "54.6% is the FY2025 margin",
+    "occurrence": 1
+   },
+   {
+    "text": "50.9%",
+    "label": "period_mismatch",
+    "note": "50.9% is the FY2024 margin",
+    "occurrence": 1
+   }
+  ],
+  "planted": [
+   {
+    "from": "from 50.9% in FY2024",
+    "to": "from 54.6% in FY2024"
+   },
+   {
+    "from": "to 54.6% in FY2025",
+    "to": "to 50.9% in FY2025"
+   }
+  ]
+ },
+ {
+  "id": "g10p",
+  "origin": "gemini+planted",
+  "model": "gemini-2.5-flash",
+  "category": "planted:wrong-line",
+  "question": "Compare net assets and retained earnings at the two balance sheet dates.",
+  "answer": "Larkfield Ceramics Ltd experienced notable financial growth between the 2024 and 2025 financial year-ends. Total net assets increased by 40.61%, rising from GBP 382,678 at 31 December 2024 to GBP 538,100 at 31 December 2025. \n\nReflecting this profitable performance, retained earnings grew by 40.61% over the same period, increasing from GBP 372,678 to GBP 528,100. This increase was driven by a strong net profit of GBP 345,756 for the year ended 31 December 2025, up from GBP 169,806 in 2024. Share capital remained entirely unchanged at GBP 10,000 across both dates.",
+  "gold": [
+   {
+    "text": "40.61%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 382,678",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 538,100",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "40.61%",
+    "label": "untraced",
+    "note": "40.61% is the net assets change; retained earnings grew 41.70%",
+    "occurrence": 2
+   },
+   {
+    "text": "GBP 372,678",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 528,100",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 345,756",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 169,806",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 10,000",
+    "label": "exact",
+    "occurrence": 1
+   }
+  ],
+  "planted": [
+   {
+    "from": "grew by 41.70%",
+    "to": "grew by 40.61%"
+   }
+  ]
+ }
+]

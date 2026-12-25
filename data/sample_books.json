@@ -1,0 +1,600 @@
+{
+  "_notice": "SYNTHETIC SAMPLE DATA. Fictional company and figures, made up for this demo. Not real customer data. Shape modelled on the public Codat Accounting API schemas.",
+  "company": {
+    "id": "synthetic-0001",
+    "name": "Larkfield Ceramics Ltd (SYNTHETIC)"
+  },
+  "asOf": "2026-01-15",
+  "profitAndLoss": {
+    "reportBasis": "Accrual",
+    "currency": "GBP",
+    "reports": [
+      {
+        "fromDate": "2025-01-01T00:00:00",
+        "toDate": "2025-12-31T00:00:00",
+        "income": {
+          "name": "Income",
+          "value": 2214295,
+          "items": [
+            {
+              "accountId": "4000",
+              "name": "Sales - Wholesale",
+              "value": 1642380,
+              "items": []
+            },
+            {
+              "accountId": "4010",
+              "name": "Sales - Online",
+              "value": 571915,
+              "items": []
+            }
+          ]
+        },
+        "costOfSales": {
+          "name": "Cost of Sales",
+          "value": 1005405,
+          "items": [
+            {
+              "accountId": "5000",
+              "name": "Materials",
+              "value": 612440,
+              "items": []
+            },
+            {
+              "accountId": "5010",
+              "name": "Direct Labour",
+              "value": 318760,
+              "items": []
+            },
+            {
+              "accountId": "5020",
+              "name": "Freight & Carriage",
+              "value": 74205,
+              "items": []
+            }
+          ]
+        },
+        "grossProfit": 1208890,
+        "expenses": {
+          "name": "Expenses",
+          "value": 723218,
+          "items": [
+            {
+              "accountId": "6000",
+              "name": "Salaries - Admin",
+              "value": 402150,
+              "items": []
+            },
+            {
+              "accountId": "6100",
+              "name": "Rent & Rates",
+              "value": 96000,
+              "items": []
+            },
+            {
+              "accountId": "6200",
+              "name": "Marketing",
+              "value": 58730,
+              "items": []
+            },
+            {
+              "accountId": "6300",
+              "name": "Software & IT",
+              "value": 31486,
+              "items": []
+            },
+            {
+              "accountId": "6400",
+              "name": "Utilities",
+              "value": 44912,
+              "items": []
+            },
+            {
+              "accountId": "6500",
+              "name": "Depreciation",
+              "value": 62300,
+              "items": []
+            },
+            {
+              "accountId": "6600",
+              "name": "Professional Fees",
+              "value": 27640,
+              "items": []
+            }
+          ]
+        },
+        "netOperatingProfit": 485672,
+        "otherIncome": {
+          "name": "Other Income",
+          "value": 3214,
+          "items": [
+            {
+              "accountId": "7000",
+              "name": "Interest Received",
+              "value": 3214,
+              "items": []
+            }
+          ]
+        },
+        "otherExpenses": {
+          "name": "Other Expenses",
+          "value": 143130,
+          "items": [
+            {
+              "accountId": "8000",
+              "name": "Interest Paid",
+              "value": 38950,
+              "items": []
+            },
+            {
+              "accountId": "8500",
+              "name": "Corporation Tax",
+              "value": 104180,
+              "items": []
+            }
+          ]
+        },
+        "netOtherIncome": -139916,
+        "netProfit": 345756
+      },
+      {
+        "fromDate": "2024-01-01T00:00:00",
+        "toDate": "2024-12-31T00:00:00",
+        "income": {
+          "name": "Income",
+          "value": 1835865,
+          "items": [
+            {
+              "accountId": "4000",
+              "name": "Sales - Wholesale",
+              "value": 1398210,
+              "items": []
+            },
+            {
+              "accountId": "4010",
+              "name": "Sales - Online",
+              "value": 437655,
+              "items": []
+            }
+          ]
+        },
+        "costOfSales": {
+          "name": "Cost of Sales",
+          "value": 901935,
+          "items": [
+            {
+              "accountId": "5000",
+              "name": "Materials",
+              "value": 541980,
+              "items": []
+            },
+            {
+              "accountId": "5010",
+              "name": "Direct Labour",
+              "value": 290115,
+              "items": []
+            },
+            {
+              "accountId": "5020",
+              "name": "Freight & Carriage",
+              "value": 69840,
+              "items": []
+            }
+          ]
+        },
+        "grossProfit": 933930,
+        "expenses": {
+          "name": "Expenses",
+          "value": 669270,
+          "items": [
+            {
+              "accountId": "6000",
+              "name": "Salaries - Admin",
+              "value": 371400,
+              "items": []
+            },
+            {
+              "accountId": "6100",
+              "name": "Rent & Rates",
+              "value": 96000,
+              "items": []
+            },
+            {
+              "accountId": "6200",
+              "name": "Marketing",
+              "value": 41260,
+              "items": []
+            },
+            {
+              "accountId": "6300",
+              "name": "Software & IT",
+              "value": 27918,
+              "items": []
+            },
+            {
+              "accountId": "6400",
+              "name": "Utilities",
+              "value": 51377,
+              "items": []
+            },
+            {
+              "accountId": "6500",
+              "name": "Depreciation",
+              "value": 58900,
+              "items": []
+            },
+            {
+              "accountId": "6600",
+              "name": "Professional Fees",
+              "value": 22415,
+              "items": []
+            }
+          ]
+        },
+        "netOperatingProfit": 264660,
+        "otherIncome": {
+          "name": "Other Income",
+          "value": 1876,
+          "items": [
+            {
+              "accountId": "7000",
+              "name": "Interest Received",
+              "value": 1876,
+              "items": []
+            }
+          ]
+        },
+        "otherExpenses": {
+          "name": "Other Expenses",
+          "value": 96730,
+          "items": [
+            {
+              "accountId": "8000",
+              "name": "Interest Paid",
+              "value": 41320,
+              "items": []
+            },
+            {
+              "accountId": "8500",
+              "name": "Corporation Tax",
+              "value": 55410,
+              "items": []
+            }
+          ]
+        },
+        "netOtherIncome": -94854,
+        "netProfit": 169806
+      }
+    ]
+  },
+  "balanceSheet": {
+    "currency": "GBP",
+    "reports": [
+      {
+        "date": "2025-12-31T00:00:00",
+        "assets": {
+          "name": "Assets",
+          "value": 1285675,
+          "items": [
+            {
+              "name": "Current Assets",
+              "value": 809625,
+              "items": [
+                {
+                  "accountId": "1200",
+                  "name": "Cash at Bank",
+                  "value": 286540,
+                  "items": []
+                },
+                {
+                  "accountId": "1100",
+                  "name": "Trade Debtors",
+                  "value": 318725,
+                  "items": []
+                },
+                {
+                  "accountId": "1001",
+                  "name": "Stock",
+                  "value": 204360,
+                  "items": []
+                }
+              ]
+            },
+            {
+              "name": "Fixed Assets",
+              "value": 476050,
+              "items": [
+                {
+                  "accountId": "0030",
+                  "name": "Plant & Machinery",
+                  "value": 412800,
+                  "items": []
+                },
+                {
+                  "accountId": "0050",
+                  "name": "Motor Vehicles",
+                  "value": 63250,
+                  "items": []
+                }
+              ]
+            }
+          ]
+        },
+        "liabilities": {
+          "name": "Liabilities",
+          "value": 747575,
+          "items": [
+            {
+              "name": "Current Liabilities",
+              "value": 328825,
+              "items": [
+                {
+                  "accountId": "2100",
+                  "name": "Trade Creditors",
+                  "value": 176430,
+                  "items": []
+                },
+                {
+                  "accountId": "2200",
+                  "name": "VAT Liability",
+                  "value": 48215,
+                  "items": []
+                },
+                {
+                  "accountId": "2300",
+                  "name": "Corporation Tax",
+                  "value": 104180,
+                  "items": []
+                }
+              ]
+            },
+            {
+              "name": "Long Term Liabilities",
+              "value": 418750,
+              "items": [
+                {
+                  "accountId": "2400",
+                  "name": "Bank Loan",
+                  "value": 418750,
+                  "items": []
+                }
+              ]
+            }
+          ]
+        },
+        "netAssets": 538100,
+        "equity": {
+          "name": "Equity",
+          "value": 538100,
+          "items": [
+            {
+              "accountId": "3000",
+              "name": "Share Capital",
+              "value": 10000,
+              "items": []
+            },
+            {
+              "accountId": "3200",
+              "name": "Retained Earnings",
+              "value": 528100,
+              "items": []
+            }
+          ]
+        }
+      },
+      {
+        "date": "2024-12-31T00:00:00",
+        "assets": {
+          "name": "Assets",
+          "value": 1129975,
+          "items": [
+            {
+              "name": "Current Assets",
+              "value": 620275,
+              "items": [
+                {
+                  "accountId": "1200",
+                  "name": "Cash at Bank",
+                  "value": 154920,
+                  "items": []
+                },
+                {
+                  "accountId": "1100",
+                  "name": "Trade Debtors",
+                  "value": 276410,
+                  "items": []
+                },
+                {
+                  "accountId": "1001",
+                  "name": "Stock",
+                  "value": 188945,
+                  "items": []
+                }
+              ]
+            },
+            {
+              "name": "Fixed Assets",
+              "value": 509700,
+              "items": [
+                {
+                  "accountId": "0030",
+                  "name": "Plant & Machinery",
+                  "value": 438100,
+                  "items": []
+                },
+                {
+                  "accountId": "0050",
+                  "name": "Motor Vehicles",
+                  "value": 71600,
+                  "items": []
+                }
+              ]
+            }
+          ]
+        },
+        "liabilities": {
+          "name": "Liabilities",
+          "value": 747297,
+          "items": [
+            {
+              "name": "Current Liabilities",
+              "value": 259797,
+              "items": [
+                {
+                  "accountId": "2100",
+                  "name": "Trade Creditors",
+                  "value": 162880,
+                  "items": []
+                },
+                {
+                  "accountId": "2200",
+                  "name": "VAT Liability",
+                  "value": 41507,
+                  "items": []
+                },
+                {
+                  "accountId": "2300",
+                  "name": "Corporation Tax",
+                  "value": 55410,
+                  "items": []
+                }
+              ]
+            },
+            {
+              "name": "Long Term Liabilities",
+              "value": 487500,
+              "items": [
+                {
+                  "accountId": "2400",
+                  "name": "Bank Loan",
+                  "value": 487500,
+                  "items": []
+                }
+              ]
+            }
+          ]
+        },
+        "netAssets": 382678,
+        "equity": {
+          "name": "Equity",
+          "value": 382678,
+          "items": [
+            {
+              "accountId": "3000",
+              "name": "Share Capital",
+              "value": 10000,
+              "items": []
+            },
+            {
+              "accountId": "3200",
+              "name": "Retained Earnings",
+              "value": 372678,
+              "items": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "invoices": {
+    "results": [
+      {
+        "id": "inv-1029",
+        "invoiceNumber": "INV-1029",
+        "customerRef": {
+          "id": "cust-02",
+          "companyName": "Copperleaf Hotels Ltd"
+        },
+        "issueDate": "2025-09-02",
+        "dueDate": "2025-10-02",
+        "paidOnDate": "2025-10-20",
+        "currency": "GBP",
+        "subTotal": 22587,
+        "totalTaxAmount": 4517.4,
+        "totalAmount": 27104.4,
+        "amountDue": 0,
+        "status": "Paid"
+      },
+      {
+        "id": "inv-1041",
+        "invoiceNumber": "INV-1041",
+        "customerRef": {
+          "id": "cust-01",
+          "companyName": "Brightwater Interiors Ltd"
+        },
+        "issueDate": "2025-10-06",
+        "dueDate": "2025-11-05",
+        "currency": "GBP",
+        "subTotal": 40800,
+        "totalTaxAmount": 8160,
+        "totalAmount": 48960,
+        "amountDue": 48960,
+        "status": "Submitted"
+      },
+      {
+        "id": "inv-1047",
+        "invoiceNumber": "INV-1047",
+        "customerRef": {
+          "id": "cust-02",
+          "companyName": "Copperleaf Hotels Ltd"
+        },
+        "issueDate": "2025-11-12",
+        "dueDate": "2025-12-12",
+        "currency": "GBP",
+        "subTotal": 19513,
+        "totalTaxAmount": 3902.6,
+        "totalAmount": 23415.6,
+        "amountDue": 13415.6,
+        "status": "PartiallyPaid"
+      },
+      {
+        "id": "inv-1052",
+        "invoiceNumber": "INV-1052",
+        "customerRef": {
+          "id": "cust-03",
+          "companyName": "Meridian Home Stores plc"
+        },
+        "issueDate": "2025-12-01",
+        "dueDate": "2025-12-31",
+        "currency": "GBP",
+        "subTotal": 51060,
+        "totalTaxAmount": 10212,
+        "totalAmount": 61272,
+        "amountDue": 61272,
+        "status": "Submitted"
+      },
+      {
+        "id": "inv-1058",
+        "invoiceNumber": "INV-1058",
+        "customerRef": {
+          "id": "cust-04",
+          "companyName": "Atelier Lumen SARL"
+        },
+        "issueDate": "2025-12-10",
+        "dueDate": "2026-01-09",
+        "currency": "EUR",
+        "subTotal": 18450,
+        "totalTaxAmount": 0,
+        "totalAmount": 18450,
+        "amountDue": 18450,
+        "status": "Submitted"
+      },
+      {
+        "id": "inv-1063",
+        "invoiceNumber": "INV-1063",
+        "customerRef": {
+          "id": "cust-01",
+          "companyName": "Brightwater Interiors Ltd"
+        },
+        "issueDate": "2026-01-05",
+        "dueDate": "2026-02-04",
+        "currency": "GBP",
+        "subTotal": 29900,
+        "totalTaxAmount": 5980,
+        "totalAmount": 35880,
+        "amountDue": 35880,
+        "status": "Submitted"
+      }
+    ]
+  }
+}

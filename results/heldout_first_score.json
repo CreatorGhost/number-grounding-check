@@ -1,0 +1,101 @@
+{
+  "scored_once_at": "2026-12-25T06:17:56.401Z",
+  "checker_version": "0.1.0",
+  "note": "Held-out set (8 Gemini answers, 58 numbers) scored once, before any change made after reading these answers.",
+  "heldout": {
+    "cases": 8,
+    "gold_numbers": 58,
+    "gold_positives": 1,
+    "extraction": {
+      "extracted": 61,
+      "matched_gold": 58,
+      "missed_gold": 0,
+      "spurious": 3,
+      "spurious_flagged_red": 1,
+      "recall": 1,
+      "precision": 0.951
+    },
+    "flag_red": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "tn": 57,
+      "precision": 0.5,
+      "recall": 1,
+      "f1": 0.667
+    },
+    "flag_red_or_amber": {
+      "tp": 1,
+      "fp": 18,
+      "fn": 0,
+      "tn": 40,
+      "precision": 0.053,
+      "recall": 1,
+      "f1": 0.1
+    },
+    "label_accuracy_5_class": 1,
+    "colour_accuracy_green_amber_red": 1,
+    "confusion_gold_rows_pred_cols": {
+      "exact": {
+        "exact": 36,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 0,
+        "missed": 0
+      },
+      "rounded": {
+        "exact": 0,
+        "rounded": 4,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 0,
+        "missed": 0
+      },
+      "derived": {
+        "exact": 0,
+        "rounded": 0,
+        "derived": 17,
+        "period_mismatch": 0,
+        "untraced": 0,
+        "missed": 0
+      },
+      "period_mismatch": {
+        "exact": 0,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 0,
+        "missed": 0
+      },
+      "untraced": {
+        "exact": 0,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 1,
+        "missed": 0
+      }
+    },
+    "by_origin": {
+      "gemini-heldout": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "cases": 8,
+        "numbers": 58,
+        "positives": 1
+      }
+    },
+    "by_category_flag_accuracy": {
+      "heldout": {
+        "numbers": 58,
+        "flag_correct": 58
+      }
+    },
+    "runtime_ms": 4
+  }
+}

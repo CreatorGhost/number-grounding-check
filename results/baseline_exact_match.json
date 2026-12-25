@@ -1,0 +1,736 @@
+{
+  "generated": "2026-12-25T06:18:19.869Z",
+  "checker_version": "baseline-exact-value-match",
+  "definitions": "Positive = gold label untraced or period_mismatch (a number that should be flagged). flag_red = checker status untraced or period_mismatch. flag_red_or_amber also counts \"derived\" (amber) as flagged. Missed extractions of positives are false negatives; spurious extractions flagged red are false positives.",
+  "dev": {
+    "cases": 55,
+    "gold_numbers": 231,
+    "gold_positives": 31,
+    "extraction": {
+      "extracted": 231,
+      "matched_gold": 231,
+      "missed_gold": 0,
+      "spurious": 0,
+      "spurious_flagged_red": 0,
+      "recall": 1,
+      "precision": 1
+    },
+    "flag_red": {
+      "tp": 25,
+      "fp": 87,
+      "fn": 6,
+      "tn": 113,
+      "precision": 0.223,
+      "recall": 0.806,
+      "f1": 0.35
+    },
+    "flag_red_or_amber": {
+      "tp": 25,
+      "fp": 87,
+      "fn": 6,
+      "tn": 113,
+      "precision": 0.223,
+      "recall": 0.806,
+      "f1": 0.35
+    },
+    "label_accuracy_5_class": 0.58,
+    "colour_accuracy_green_amber_red": 0.597,
+    "confusion_gold_rows_pred_cols": {
+      "exact": {
+        "exact": 113,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 0,
+        "missed": 0
+      },
+      "rounded": {
+        "exact": 0,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 38,
+        "missed": 0
+      },
+      "derived": {
+        "exact": 0,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 49,
+        "missed": 0
+      },
+      "period_mismatch": {
+        "exact": 4,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 4,
+        "missed": 0
+      },
+      "untraced": {
+        "exact": 2,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 21,
+        "missed": 0
+      }
+    },
+    "by_origin": {
+      "handwritten": {
+        "tp": 13,
+        "fp": 28,
+        "fn": 6,
+        "precision": 0.317,
+        "recall": 0.684,
+        "f1": 0.433,
+        "cases": 38,
+        "numbers": 72,
+        "positives": 19
+      },
+      "gemini": {
+        "tp": 4,
+        "fp": 44,
+        "fn": 0,
+        "precision": 0.083,
+        "recall": 1,
+        "f1": 0.154,
+        "cases": 12,
+        "numbers": 110,
+        "positives": 4
+      },
+      "gemini+planted": {
+        "tp": 8,
+        "fp": 15,
+        "fn": 0,
+        "precision": 0.348,
+        "recall": 1,
+        "f1": 0.516,
+        "cases": 5,
+        "numbers": 49,
+        "positives": 8
+      }
+    },
+    "by_category_flag_accuracy": {
+      "derived:change": {
+        "numbers": 2,
+        "flag_correct": 1
+      },
+      "derived:pct-change": {
+        "numbers": 4,
+        "flag_correct": 1
+      },
+      "derived:pp": {
+        "numbers": 2,
+        "flag_correct": 0
+      },
+      "derived:ratios": {
+        "numbers": 3,
+        "flag_correct": 0
+      },
+      "derived:sum": {
+        "numbers": 1,
+        "flag_correct": 0
+      },
+      "error:currency": {
+        "numbers": 1,
+        "flag_correct": 0
+      },
+      "error:direction": {
+        "numbers": 2,
+        "flag_correct": 1
+      },
+      "error:forecast": {
+        "numbers": 2,
+        "flag_correct": 2
+      },
+      "error:invented": {
+        "numbers": 1,
+        "flag_correct": 1
+      },
+      "error:invented-ratio": {
+        "numbers": 2,
+        "flag_correct": 1
+      },
+      "error:invented-total": {
+        "numbers": 2,
+        "flag_correct": 2
+      },
+      "error:mixed-currency-total": {
+        "numbers": 1,
+        "flag_correct": 1
+      },
+      "error:sign": {
+        "numbers": 1,
+        "flag_correct": 0
+      },
+      "error:swapped-periods": {
+        "numbers": 4,
+        "flag_correct": 0
+      },
+      "error:wrong-difference": {
+        "numbers": 2,
+        "flag_correct": 2
+      },
+      "error:wrong-pct-change": {
+        "numbers": 4,
+        "flag_correct": 4
+      },
+      "error:wrong-pp": {
+        "numbers": 2,
+        "flag_correct": 1
+      },
+      "error:wrong-rounding": {
+        "numbers": 3,
+        "flag_correct": 2
+      },
+      "format:approximate": {
+        "numbers": 2,
+        "flag_correct": 0
+      },
+      "format:bare-numbers": {
+        "numbers": 2,
+        "flag_correct": 2
+      },
+      "format:brackets": {
+        "numbers": 2,
+        "flag_correct": 2
+      },
+      "format:currency-code": {
+        "numbers": 2,
+        "flag_correct": 2
+      },
+      "format:dates-not-amounts": {
+        "numbers": 1,
+        "flag_correct": 1
+      },
+      "format:durations": {
+        "numbers": 1,
+        "flag_correct": 1
+      },
+      "format:fy-short": {
+        "numbers": 1,
+        "flag_correct": 1
+      },
+      "format:millions": {
+        "numbers": 5,
+        "flag_correct": 0
+      },
+      "format:percent-words": {
+        "numbers": 2,
+        "flag_correct": 0
+      },
+      "format:plain": {
+        "numbers": 2,
+        "flag_correct": 2
+      },
+      "format:thousands": {
+        "numbers": 2,
+        "flag_correct": 0
+      },
+      "format:unicode-minus": {
+        "numbers": 3,
+        "flag_correct": 2
+      },
+      "gemini:briefing-k": {
+        "numbers": 11,
+        "flag_correct": 0
+      },
+      "gemini:concentration": {
+        "numbers": 7,
+        "flag_correct": 6
+      },
+      "gemini:credit-memo-rounded": {
+        "numbers": 9,
+        "flag_correct": 0
+      },
+      "gemini:debt": {
+        "numbers": 7,
+        "flag_correct": 5
+      },
+      "gemini:growth": {
+        "numbers": 7,
+        "flag_correct": 2
+      },
+      "gemini:interest-cover": {
+        "numbers": 6,
+        "flag_correct": 5
+      },
+      "gemini:invoices": {
+        "numbers": 4,
+        "flag_correct": 3
+      },
+      "gemini:liquidity": {
+        "numbers": 6,
+        "flag_correct": 5
+      },
+      "gemini:net-assets": {
+        "numbers": 9,
+        "flag_correct": 7
+      },
+      "gemini:online-share": {
+        "numbers": 8,
+        "flag_correct": 4
+      },
+      "gemini:overheads": {
+        "numbers": 22,
+        "flag_correct": 15
+      },
+      "gemini:profitability": {
+        "numbers": 14,
+        "flag_correct": 14
+      },
+      "invoices:counts": {
+        "numbers": 5,
+        "flag_correct": 3
+      },
+      "invoices:exact": {
+        "numbers": 3,
+        "flag_correct": 3
+      },
+      "planted:swapped-periods": {
+        "numbers": 7,
+        "flag_correct": 4
+      },
+      "planted:transposed+wrong-rounding": {
+        "numbers": 11,
+        "flag_correct": 2
+      },
+      "planted:transposed-digits": {
+        "numbers": 14,
+        "flag_correct": 14
+      },
+      "planted:wrong-line": {
+        "numbers": 9,
+        "flag_correct": 8
+      },
+      "planted:wrong-period-share+wrong-diff": {
+        "numbers": 8,
+        "flag_correct": 6
+      }
+    },
+    "runtime_ms": 54
+  },
+  "heldout": {
+    "cases": 8,
+    "gold_numbers": 58,
+    "gold_positives": 1,
+    "extraction": {
+      "extracted": 58,
+      "matched_gold": 58,
+      "missed_gold": 0,
+      "spurious": 0,
+      "spurious_flagged_red": 0,
+      "recall": 1,
+      "precision": 1
+    },
+    "flag_red": {
+      "tp": 1,
+      "fp": 21,
+      "fn": 0,
+      "tn": 36,
+      "precision": 0.045,
+      "recall": 1,
+      "f1": 0.087
+    },
+    "flag_red_or_amber": {
+      "tp": 1,
+      "fp": 21,
+      "fn": 0,
+      "tn": 36,
+      "precision": 0.045,
+      "recall": 1,
+      "f1": 0.087
+    },
+    "label_accuracy_5_class": 0.638,
+    "colour_accuracy_green_amber_red": 0.638,
+    "confusion_gold_rows_pred_cols": {
+      "exact": {
+        "exact": 36,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 0,
+        "missed": 0
+      },
+      "rounded": {
+        "exact": 0,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 4,
+        "missed": 0
+      },
+      "derived": {
+        "exact": 0,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 17,
+        "missed": 0
+      },
+      "period_mismatch": {
+        "exact": 0,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 0,
+        "missed": 0
+      },
+      "untraced": {
+        "exact": 0,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 1,
+        "missed": 0
+      }
+    },
+    "by_origin": {
+      "gemini-heldout": {
+        "tp": 1,
+        "fp": 21,
+        "fn": 0,
+        "precision": 0.045,
+        "recall": 1,
+        "f1": 0.087,
+        "cases": 8,
+        "numbers": 58,
+        "positives": 1
+      }
+    },
+    "by_category_flag_accuracy": {
+      "heldout": {
+        "numbers": 58,
+        "flag_correct": 37
+      }
+    },
+    "runtime_ms": 0
+  },
+  "all": {
+    "cases": 63,
+    "gold_numbers": 289,
+    "gold_positives": 32,
+    "extraction": {
+      "extracted": 289,
+      "matched_gold": 289,
+      "missed_gold": 0,
+      "spurious": 0,
+      "spurious_flagged_red": 0,
+      "recall": 1,
+      "precision": 1
+    },
+    "flag_red": {
+      "tp": 26,
+      "fp": 108,
+      "fn": 6,
+      "tn": 149,
+      "precision": 0.194,
+      "recall": 0.813,
+      "f1": 0.313
+    },
+    "flag_red_or_amber": {
+      "tp": 26,
+      "fp": 108,
+      "fn": 6,
+      "tn": 149,
+      "precision": 0.194,
+      "recall": 0.813,
+      "f1": 0.313
+    },
+    "label_accuracy_5_class": 0.592,
+    "colour_accuracy_green_amber_red": 0.606,
+    "confusion_gold_rows_pred_cols": {
+      "exact": {
+        "exact": 149,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 0,
+        "missed": 0
+      },
+      "rounded": {
+        "exact": 0,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 42,
+        "missed": 0
+      },
+      "derived": {
+        "exact": 0,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 66,
+        "missed": 0
+      },
+      "period_mismatch": {
+        "exact": 4,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 4,
+        "missed": 0
+      },
+      "untraced": {
+        "exact": 2,
+        "rounded": 0,
+        "derived": 0,
+        "period_mismatch": 0,
+        "untraced": 22,
+        "missed": 0
+      }
+    },
+    "by_origin": {
+      "handwritten": {
+        "tp": 13,
+        "fp": 28,
+        "fn": 6,
+        "precision": 0.317,
+        "recall": 0.684,
+        "f1": 0.433,
+        "cases": 38,
+        "numbers": 72,
+        "positives": 19
+      },
+      "gemini": {
+        "tp": 4,
+        "fp": 44,
+        "fn": 0,
+        "precision": 0.083,
+        "recall": 1,
+        "f1": 0.154,
+        "cases": 12,
+        "numbers": 110,
+        "positives": 4
+      },
+      "gemini+planted": {
+        "tp": 8,
+        "fp": 15,
+        "fn": 0,
+        "precision": 0.348,
+        "recall": 1,
+        "f1": 0.516,
+        "cases": 5,
+        "numbers": 49,
+        "positives": 8
+      },
+      "gemini-heldout": {
+        "tp": 1,
+        "fp": 21,
+        "fn": 0,
+        "precision": 0.045,
+        "recall": 1,
+        "f1": 0.087,
+        "cases": 8,
+        "numbers": 58,
+        "positives": 1
+      }
+    },
+    "by_category_flag_accuracy": {
+      "derived:change": {
+        "numbers": 2,
+        "flag_correct": 1
+      },
+      "derived:pct-change": {
+        "numbers": 4,
+        "flag_correct": 1
+      },
+      "derived:pp": {
+        "numbers": 2,
+        "flag_correct": 0
+      },
+      "derived:ratios": {
+        "numbers": 3,
+        "flag_correct": 0
+      },
+      "derived:sum": {
+        "numbers": 1,
+        "flag_correct": 0
+      },
+      "error:currency": {
+        "numbers": 1,
+        "flag_correct": 0
+      },
+      "error:direction": {
+        "numbers": 2,
+        "flag_correct": 1
+      },
+      "error:forecast": {
+        "numbers": 2,
+        "flag_correct": 2
+      },
+      "error:invented": {
+        "numbers": 1,
+        "flag_correct": 1
+      },
+      "error:invented-ratio": {
+        "numbers": 2,
+        "flag_correct": 1
+      },
+      "error:invented-total": {
+        "numbers": 2,
+        "flag_correct": 2
+      },
+      "error:mixed-currency-total": {
+        "numbers": 1,
+        "flag_correct": 1
+      },
+      "error:sign": {
+        "numbers": 1,
+        "flag_correct": 0
+      },
+      "error:swapped-periods": {
+        "numbers": 4,
+        "flag_correct": 0
+      },
+      "error:wrong-difference": {
+        "numbers": 2,
+        "flag_correct": 2
+      },
+      "error:wrong-pct-change": {
+        "numbers": 4,
+        "flag_correct": 4
+      },
+      "error:wrong-pp": {
+        "numbers": 2,
+        "flag_correct": 1
+      },
+      "error:wrong-rounding": {
+        "numbers": 3,
+        "flag_correct": 2
+      },
+      "format:approximate": {
+        "numbers": 2,
+        "flag_correct": 0
+      },
+      "format:bare-numbers": {
+        "numbers": 2,
+        "flag_correct": 2
+      },
+      "format:brackets": {
+        "numbers": 2,
+        "flag_correct": 2
+      },
+      "format:currency-code": {
+        "numbers": 2,
+        "flag_correct": 2
+      },
+      "format:dates-not-amounts": {
+        "numbers": 1,
+        "flag_correct": 1
+      },
+      "format:durations": {
+        "numbers": 1,
+        "flag_correct": 1
+      },
+      "format:fy-short": {
+        "numbers": 1,
+        "flag_correct": 1
+      },
+      "format:millions": {
+        "numbers": 5,
+        "flag_correct": 0
+      },
+      "format:percent-words": {
+        "numbers": 2,
+        "flag_correct": 0
+      },
+      "format:plain": {
+        "numbers": 2,
+        "flag_correct": 2
+      },
+      "format:thousands": {
+        "numbers": 2,
+        "flag_correct": 0
+      },
+      "format:unicode-minus": {
+        "numbers": 3,
+        "flag_correct": 2
+      },
+      "gemini:briefing-k": {
+        "numbers": 11,
+        "flag_correct": 0
+      },
+      "gemini:concentration": {
+        "numbers": 7,
+        "flag_correct": 6
+      },
+      "gemini:credit-memo-rounded": {
+        "numbers": 9,
+        "flag_correct": 0
+      },
+      "gemini:debt": {
+        "numbers": 7,
+        "flag_correct": 5
+      },
+      "gemini:growth": {
+        "numbers": 7,
+        "flag_correct": 2
+      },
+      "gemini:interest-cover": {
+        "numbers": 6,
+        "flag_correct": 5
+      },
+      "gemini:invoices": {
+        "numbers": 4,
+        "flag_correct": 3
+      },
+      "gemini:liquidity": {
+        "numbers": 6,
+        "flag_correct": 5
+      },
+      "gemini:net-assets": {
+        "numbers": 9,
+        "flag_correct": 7
+      },
+      "gemini:online-share": {
+        "numbers": 8,
+        "flag_correct": 4
+      },
+      "gemini:overheads": {
+        "numbers": 22,
+        "flag_correct": 15
+      },
+      "gemini:profitability": {
+        "numbers": 14,
+        "flag_correct": 14
+      },
+      "heldout": {
+        "numbers": 58,
+        "flag_correct": 37
+      },
+      "invoices:counts": {
+        "numbers": 5,
+        "flag_correct": 3
+      },
+      "invoices:exact": {
+        "numbers": 3,
+        "flag_correct": 3
+      },
+      "planted:swapped-periods": {
+        "numbers": 7,
+        "flag_correct": 4
+      },
+      "planted:transposed+wrong-rounding": {
+        "numbers": 11,
+        "flag_correct": 2
+      },
+      "planted:transposed-digits": {
+        "numbers": 14,
+        "flag_correct": 14
+      },
+      "planted:wrong-line": {
+        "numbers": 9,
+        "flag_correct": 8
+      },
+      "planted:wrong-period-share+wrong-diff": {
+        "numbers": 8,
+        "flag_correct": 6
+      }
+    },
+    "runtime_ms": 7
+  }
+}

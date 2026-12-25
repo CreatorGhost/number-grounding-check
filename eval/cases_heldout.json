@@ -1,0 +1,373 @@
+[
+ {
+  "id": "x01",
+  "origin": "gemini-heldout",
+  "model": "gemini-2.5-flash",
+  "category": "heldout",
+  "question": "What changed most in the client's cost base in FY2025? Quote figures.",
+  "answer": "In FY2025, Larkfield Ceramics Ltd saw its total cost of sales increase to £1,005,405 from £901,935 in FY2024. Within this cost base, the largest absolute change occurred in materials, which rose by £70,460 to £612,440 compared to £541,980 previously. Direct labour also increased by £28,645 to £318,760 from £290,115, while freight and carriage grew by £4,365 to £74,205 from £69,840. Total operating expenses similarly grew to £723,218 from £669,270, driven chiefly by increases in admin salaries, up by £30,750 to £402,150, and marketing, up by £17,470 to £58,730.",
+  "gold": [
+   {
+    "text": "£1,005,405",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£901,935",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£70,460",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£612,440",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£541,980",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£28,645",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£318,760",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£290,115",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£4,365",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£74,205",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£69,840",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£723,218",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£669,270",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£30,750",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£402,150",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£17,470",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£58,730",
+    "label": "exact",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "x02",
+  "origin": "gemini-heldout",
+  "model": "gemini-2.5-flash",
+  "category": "heldout",
+  "question": "Give the operating margin and net margin for both years.",
+  "answer": "For the year ended 31 December 2025, Larkfield Ceramics Ltd achieved an operating margin of 21.9% (operating profit of GBP 485,672 on income of GBP 2,214,295) and a net margin of 15.6% (net profit of GBP 345,756). \n\nFor the prior year ended 31 December 2024, the operating margin was 14.4% (operating profit of GBP 264,660 on income of GBP 1,835,865) and the net margin was 9.2% (net profit of GBP 169,806). Both profitability metrics show a strong positive trajectory year-on-year.",
+  "gold": [
+   {
+    "text": "21.9%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 485,672",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 2,214,295",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "15.6%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 345,756",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "14.4%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 264,660",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 1,835,865",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "9.2%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 169,806",
+    "label": "exact",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "x03",
+  "origin": "gemini-heldout",
+  "model": "gemini-2.5-flash",
+  "category": "heldout",
+  "question": "Summarise the balance sheet movement in cash, debtors and creditors between the two year-ends.",
+  "answer": "For the year ended 31 December 2025, Larkfield Ceramics Ltd demonstrated positive balance sheet movements. Cash at bank increased by GBP131,620, rising from GBP154,920 to GBP286,540. Trade debtors grew by GBP42,315, moving from GBP276,410 to GBP318,725. Trade creditors also increased, rising by GBP13,550 from GBP162,880 to GBP176,430. Overall, the stronger cash position and growth in trade debtors outpaced the increase in trade creditors, reflecting improved liquidity and working capital over the twelve-month period.",
+  "gold": [
+   {
+    "text": "GBP131,620",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP154,920",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP286,540",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP42,315",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP276,410",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP318,725",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP13,550",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP162,880",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP176,430",
+    "label": "exact",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "x04",
+  "origin": "gemini-heldout",
+  "model": "gemini-2.5-flash",
+  "category": "heldout",
+  "question": "How much does Brightwater Interiors owe, and is any of it overdue?",
+  "answer": "Brightwater Interiors Ltd owes a total of £84,840.00 across two invoices. This comprises invoice INV-1041 for £48,960.00, issued on 06/10/2025 with a due date of 05/11/2025, which is overdue. The second is invoice INV-1063 for £35,880.00, issued on 05/01/2026 with a due date of 04/02/2026, which is not yet overdue.",
+  "gold": [
+   {
+    "text": "£84,840.00",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "£48,960.00",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£35,880.00",
+    "label": "exact",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "x05",
+  "origin": "gemini-heldout",
+  "model": "gemini-2.5-flash",
+  "category": "heldout",
+  "question": "Is the client's tax charge consistent between the P&L and the balance sheet?",
+  "answer": "Yes, the client's corporation tax charge is consistent between the profit and loss account and the balance sheet for the year ending 31 December 2025. \n\nIn the 2025 P&L report, the corporation tax expense is listed as £104,180. On the balance sheet as at 31 December 2025, the corporation tax liability under current liabilities is also exactly £104,180, indicating that the full tax charge for the financial year remains unpaid and fully provided for at the balance sheet date.",
+  "gold": [
+   {
+    "text": "£104,180",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "£104,180",
+    "label": "exact",
+    "occurrence": 2
+   }
+  ]
+ },
+ {
+  "id": "x06",
+  "origin": "gemini-heldout",
+  "model": "gemini-2.5-flash",
+  "category": "heldout",
+  "question": "In two sentences for a credit committee, how strong is FY2025 versus FY2024? Use £m to one decimal place.",
+  "answer": "Larkfield Ceramics Ltd demonstrated robust top-line and bottom-line growth in FY2025 compared to FY2024. Total income increased to £2.2m from £1.8m, while net profit more than doubled, rising to £0.3m from £0.2m previously.",
+  "gold": [
+   {
+    "text": "£2.2m",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£1.8m",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£0.3m",
+    "label": "rounded",
+    "occurrence": 1
+   },
+   {
+    "text": "£0.2m",
+    "label": "rounded",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "x07",
+  "origin": "gemini-heldout",
+  "model": "gemini-2.5-flash",
+  "category": "heldout",
+  "question": "What proportion of total liabilities is the bank loan at each year-end?",
+  "answer": "For Larkfield Ceramics Ltd, the bank loan represented 65.25% of total liabilities at year-end 2024, with the long-term loan at GBP 487,500 against total liabilities of GBP 747,297. At year-end 2025, the proportion decreased to 56.01%, with the bank loan at GBP 418,750 against total liabilities of GBP 747,575.",
+  "gold": [
+   {
+    "text": "65.25%",
+    "label": "untraced",
+    "occurrence": 1,
+    "note": "487,500 / 747,297 = 65.235%, i.e. 65.24% at the precision shown"
+   },
+   {
+    "text": "GBP 487,500",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 747,297",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "56.01%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 418,750",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 747,575",
+    "label": "exact",
+    "occurrence": 1
+   }
+  ]
+ },
+ {
+  "id": "x08",
+  "origin": "gemini-heldout",
+  "model": "gemini-2.5-flash",
+  "category": "heldout",
+  "question": "List the three largest expense lines in FY2025 and their share of total expenses.",
+  "answer": "For the financial year ending 31 December 2025, Larkfield Ceramics Ltd had total expenses of GBP 723,218. The three largest expense lines were:\n\n1. Salaries - Admin: GBP 402,150, representing 55.61% of total expenses.\n2. Rent & Rates: GBP 96,000, representing 13.27% of total expenses.\n3. Depreciation: GBP 62,300, representing 8.61% of total expenses.",
+  "gold": [
+   {
+    "text": "GBP 723,218",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 402,150",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "55.61%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 96,000",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "13.27%",
+    "label": "derived",
+    "occurrence": 1
+   },
+   {
+    "text": "GBP 62,300",
+    "label": "exact",
+    "occurrence": 1
+   },
+   {
+    "text": "8.61%",
+    "label": "derived",
+    "occurrence": 1
+   }
+  ]
+ }
+]

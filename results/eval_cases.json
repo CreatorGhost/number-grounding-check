@@ -1,0 +1,2917 @@
+[
+  {
+    "id": "h01",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "format:plain",
+    "answer": "Wholesale sales were £1,642,380 and online sales £571,915 in FY2025.",
+    "numbers": [
+      {
+        "text": "£1,642,380",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Income › Sales - Wholesale = £1,642,380"
+      },
+      {
+        "text": "£571,915",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Income › Sales - Online = £571,915"
+      }
+    ]
+  },
+  {
+    "id": "h02",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "format:millions",
+    "answer": "FY2025 revenue was £2.2m; cost of sales £1.01m; gross profit £1.21m.",
+    "numbers": [
+      {
+        "text": "£2.2m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Income = £2,214,295, which rounds to £2.2m (±50,000)"
+      },
+      {
+        "text": "£1.01m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Cost of Sales = £1,005,405, which rounds to £1.01m (±5,000)"
+      },
+      {
+        "text": "£1.21m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Gross Profit = £1,208,890, which rounds to £1.21m (±5,000)"
+      }
+    ]
+  },
+  {
+    "id": "h03",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "format:thousands",
+    "answer": "Marketing rose to £58.7k from £41.3k.",
+    "numbers": [
+      {
+        "text": "£58.7k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Expenses › Marketing = £58,730, which rounds to £58.7k (±50)"
+      },
+      {
+        "text": "£41.3k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2024 › Expenses › Marketing = £41,260, which rounds to £41.3k (±50) (1 other cell also match)"
+      }
+    ]
+  },
+  {
+    "id": "h04",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "format:currency-code",
+    "answer": "Interest paid was 38,950 GBP in FY2025 versus GBP 41,320 in FY2024.",
+    "numbers": [
+      {
+        "text": "38,950 GBP",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Other Expenses › Interest Paid = £38,950"
+      },
+      {
+        "text": "GBP 41,320",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Other Expenses › Interest Paid = £41,320"
+      }
+    ]
+  },
+  {
+    "id": "h05",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "format:percent-words",
+    "answer": "Online sales were 25.8 per cent of FY2025 revenue and grew 30.7 percent year on year.",
+    "numbers": [
+      {
+        "text": "25.8 per cent",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 571,915 ÷ 2,214,295 = 25.83%: Sales - Online as % of income (FY2025)",
+        "note": "571,915 / 2,214,295 = 25.83%"
+      },
+      {
+        "text": "30.7 percent",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (571,915 − 437,655) ÷ 437,655 = 30.68%: % change in Sales - Online, FY2024 → FY2025",
+        "note": "(571,915 - 437,655) / 437,655 = 30.68%"
+      }
+    ]
+  },
+  {
+    "id": "h06",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "format:brackets",
+    "answer": "Net other income was (£139,916) in FY2025 and (£94,854) in FY2024.",
+    "numbers": [
+      {
+        "text": "(£139,916)",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Net Other Income = -£139,916"
+      },
+      {
+        "text": "(£94,854)",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Net Other Income = -£94,854"
+      }
+    ]
+  },
+  {
+    "id": "h07",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "format:unicode-minus",
+    "answer": "Net other income moved from −£94,854 to −£139,916, a change of −£45,062.",
+    "numbers": [
+      {
+        "text": "−£94,854",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Net Other Income = -£94,854"
+      },
+      {
+        "text": "−£139,916",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Net Other Income = -£139,916"
+      },
+      {
+        "text": "−£45,062",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: -139,916 − -94,854 = -45,062: change in Net Other Income, FY2024 → FY2025",
+        "note": "-139,916 - (-94,854)"
+      }
+    ]
+  },
+  {
+    "id": "h08",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "format:dates-not-amounts",
+    "answer": "As at 31 December 2025 (2025-12-31), stock was £204,360; INV-1063 is due on 4 February 2026.",
+    "numbers": [
+      {
+        "text": "£204,360",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Assets › Current Assets › Stock = £204,360"
+      }
+    ]
+  },
+  {
+    "id": "h09",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "format:millions",
+    "answer": "Total assets were £1.29m at 31 Dec 2025 and £1.13m at 31 Dec 2024.",
+    "numbers": [
+      {
+        "text": "£1.29m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2025 › Assets = £1,285,675, which rounds to £1.29m (±5,000)"
+      },
+      {
+        "text": "£1.13m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2024 › Assets = £1,129,975, which rounds to £1.13m (±5,000)"
+      }
+    ]
+  },
+  {
+    "id": "h10",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:wrong-rounding",
+    "answer": "Total assets were £1.28m at 31 Dec 2025.",
+    "numbers": [
+      {
+        "text": "£1.28m",
+        "gold": "untraced",
+        "predicted": "derived",
+        "agree": false,
+        "flagCorrect": false,
+        "explanation": "Derivable: 747,575 + 528,100 = 1,275,675: Liabilities + Retained Earnings (at 31 Dec 2025)",
+        "note": "1,285,675 rounds to 1.29m"
+      }
+    ]
+  },
+  {
+    "id": "h11",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:wrong-rounding",
+    "answer": "Net profit was £346k in FY2025 and £169k in FY2024.",
+    "numbers": [
+      {
+        "text": "£346k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Net Profit = £345,756, which rounds to £346k (±500)"
+      },
+      {
+        "text": "£169k",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: P&L FY2024 › Net Profit = £169,806 (0.5% away).",
+        "note": "169,806 rounds to 170k (truncated, not rounded)"
+      }
+    ]
+  },
+  {
+    "id": "h12",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:swapped-periods",
+    "answer": "Trade debtors were £276,410 at 31 December 2025, up from £318,725 a year earlier.",
+    "numbers": [
+      {
+        "text": "£276,410",
+        "gold": "period_mismatch",
+        "predicted": "period_mismatch",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Wrong period: £276,410 matches Balance sheet at 31 Dec 2024 › Assets › Current Assets › Trade Debtors (at 31 Dec 2024), but the answer ties it to 31 December 2025."
+      },
+      {
+        "text": "£318,725",
+        "gold": "period_mismatch",
+        "predicted": "period_mismatch",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Wrong period: £318,725 matches Balance sheet at 31 Dec 2025 › Assets › Current Assets › Trade Debtors (at 31 Dec 2025), but the answer ties it to a year earlier (= 2024)."
+      }
+    ]
+  },
+  {
+    "id": "h13",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:swapped-periods",
+    "answer": "FY2024 gross profit was £1,208,890 and FY2025 gross profit was £933,930.",
+    "numbers": [
+      {
+        "text": "£1,208,890",
+        "gold": "period_mismatch",
+        "predicted": "period_mismatch",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Wrong period: £1,208,890 matches P&L FY2025 › Gross Profit (FY2025), but the answer ties it to FY2024."
+      },
+      {
+        "text": "£933,930",
+        "gold": "period_mismatch",
+        "predicted": "period_mismatch",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Wrong period: £933,930 matches P&L FY2024 › Gross Profit (FY2024), but the answer ties it to FY2025."
+      }
+    ]
+  },
+  {
+    "id": "h14",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:invented-total",
+    "answer": "Total overheads, including £62,300 of depreciation, were £745,000 in FY2025.",
+    "numbers": [
+      {
+        "text": "£62,300",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Depreciation = £62,300"
+      },
+      {
+        "text": "£745,000",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: Balance sheet at 31 Dec 2024 › Liabilities = £747,297 (0.3% away).",
+        "note": "expenses total is 723,218"
+      }
+    ]
+  },
+  {
+    "id": "h15",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:wrong-pct-change",
+    "answer": "Net profit rose 50.9% to £345,756.",
+    "numbers": [
+      {
+        "text": "50.9%",
+        "gold": "untraced",
+        "predicted": "derived",
+        "agree": false,
+        "flagCorrect": false,
+        "explanation": "Derivable: 933,930 ÷ 1,835,865 = 50.87%: Gross Profit as % of income (FY2024)",
+        "note": "wrong base: 175,950 / 345,756; correct is 103.6%"
+      },
+      {
+        "text": "£345,756",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Net Profit = £345,756"
+      }
+    ]
+  },
+  {
+    "id": "h16",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:wrong-pct-change",
+    "answer": "Operating profit grew 45.5% year on year to £485,672.",
+    "numbers": [
+      {
+        "text": "45.5%",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: (-139,916 − -94,854) ÷ 94,854 = -47.51%: % change in Net Other Income, FY2024 → FY2025 = -47.51% (4.2% away).",
+        "note": "wrong base: 221,012 / 485,672; correct is 83.5%"
+      },
+      {
+        "text": "£485,672",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Net Operating Profit = £485,672"
+      }
+    ]
+  },
+  {
+    "id": "h17",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "derived:pct-change",
+    "answer": "Net profit rose 103.6% and operating profit 83.5%.",
+    "numbers": [
+      {
+        "text": "103.6%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (345,756 − 169,806) ÷ 169,806 = 103.62%: % change in Net Profit, FY2024 → FY2025"
+      },
+      {
+        "text": "83.5%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (485,672 − 264,660) ÷ 264,660 = 83.51%: % change in Net Operating Profit, FY2024 → FY2025"
+      }
+    ]
+  },
+  {
+    "id": "h18",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "derived:pp",
+    "answer": "Gross margin widened by 3.7 percentage points to 54.6%.",
+    "numbers": [
+      {
+        "text": "3.7 percentage points",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 54.59% − 50.87% = 3.72pp: change in Gross Profit as % of income (2 candidate derivations; verify the intended one)",
+        "note": "54.59% - 50.87%"
+      },
+      {
+        "text": "54.6%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 1,208,890 ÷ 2,214,295 = 54.59%: Gross Profit as % of income (FY2025)"
+      }
+    ]
+  },
+  {
+    "id": "h19",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:wrong-pp",
+    "answer": "Gross margin widened by 4.2pp to 54.6%.",
+    "numbers": [
+      {
+        "text": "4.2pp",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: 32.66% − 36.46% = -3.79pp: change in Expenses as % of income = -3.79pp (10.7% away).",
+        "note": "correct is 3.7pp"
+      },
+      {
+        "text": "54.6%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 1,208,890 ÷ 2,214,295 = 54.59%: Gross Profit as % of income (FY2025)"
+      }
+    ]
+  },
+  {
+    "id": "h20",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "derived:ratios",
+    "answer": "At 31 December 2025 the current ratio was 2.46x (2024: 2.39x) and working capital was £480,800.",
+    "numbers": [
+      {
+        "text": "2.46x",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 809,625 ÷ 328,825 = 2.46x: Current Assets ÷ Current Liabilities (at 31 Dec 2025)"
+      },
+      {
+        "text": "2.39x",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 620,275 ÷ 259,797 = 2.39x: Current Assets ÷ Current Liabilities (at 31 Dec 2024)",
+        "note": "620,275 / 259,797 = 2.388"
+      },
+      {
+        "text": "£480,800",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 809,625 − 328,825 = 480,800: Current Assets − Current Liabilities (at 31 Dec 2025)"
+      }
+    ]
+  },
+  {
+    "id": "h21",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:invented-ratio",
+    "answer": "Interest cover improved to 12.5x in FY2025 from 8.1x in FY2024.",
+    "numbers": [
+      {
+        "text": "12.5x",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 485,672 ÷ 38,950 = 12.47x: Net Operating Profit ÷ Interest Paid (FY2025) (2 candidate derivations; verify the intended one)",
+        "note": "485,672 / 38,950 = 12.47"
+      },
+      {
+        "text": "8.1x",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches.",
+        "note": "264,660 / 41,320 = 6.41"
+      }
+    ]
+  },
+  {
+    "id": "h22",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "invoices:exact",
+    "answer": "INV-1052 for £61,272 (sub-total £51,060 plus VAT of £10,212) is unpaid.",
+    "numbers": [
+      {
+        "text": "£61,272",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoice INV-1052 (Meridian Home Stores plc) › totalAmount = £61,272 (1 other cell also match)"
+      },
+      {
+        "text": "£51,060",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoice INV-1052 (Meridian Home Stores plc) › subTotal = £51,060"
+      },
+      {
+        "text": "£10,212",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoice INV-1052 (Meridian Home Stores plc) › totalTaxAmount = £10,212"
+      }
+    ]
+  },
+  {
+    "id": "h23",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "invoices:counts",
+    "answer": "Overdue sterling receivables total £123,647.60 across 3 invoices, plus €18,450 from Atelier Lumen.",
+    "numbers": [
+      {
+        "text": "£123,647.60",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 48,960 + 13,415.60 + 61,272 = 123,647.60: sum of amountDue on INV-1041, INV-1047, INV-1052"
+      },
+      {
+        "text": "3 invoices",
+        "gold": "derived",
+        "predicted": "untraced",
+        "agree": false,
+        "flagCorrect": false,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches.",
+        "note": "3 overdue GBP invoices: true, but not a precomputed count"
+      },
+      {
+        "text": "€18,450",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoice INV-1058 (Atelier Lumen SARL) › subTotal = €18,450 (2 other cells also match)"
+      }
+    ]
+  },
+  {
+    "id": "h24",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:currency",
+    "answer": "Atelier Lumen owes £18,450 on INV-1058.",
+    "numbers": [
+      {
+        "text": "£18,450",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. Currency differs: value matches Invoice INV-1058 (Atelier Lumen SARL) › subTotal = €18,450, but the answer says GBP.",
+        "note": "invoice is in EUR"
+      }
+    ]
+  },
+  {
+    "id": "h25",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:invented",
+    "answer": "The largest open invoice is £72,940 from Meridian Home Stores.",
+    "numbers": [
+      {
+        "text": "£72,940",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: P&L FY2025 › Cost of Sales › Freight & Carriage = £74,205 (1.7% away)."
+      }
+    ]
+  },
+  {
+    "id": "h26",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "invoices:counts",
+    "answer": "4 invoices are overdue and 1 has been paid in full.",
+    "numbers": [
+      {
+        "text": "4",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoices › count of overdue invoices at 15 Jan 2026 = 4 (1 other cell also match)"
+      },
+      {
+        "text": "1",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoices › count of Paid invoices = 1 (3 other cells also match)"
+      }
+    ]
+  },
+  {
+    "id": "h27",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:mixed-currency-total",
+    "answer": "Total overdue receivables are £142,097.60.",
+    "numbers": [
+      {
+        "text": "£142,097.60",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: P&L FY2025 › Other Expenses = £143,130 (0.7% away).",
+        "note": "adds a EUR invoice to GBP invoices"
+      }
+    ]
+  },
+  {
+    "id": "h28",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "format:approximate",
+    "answer": "Revenue was roughly £2.2 million, around 21% up on FY2024.",
+    "numbers": [
+      {
+        "text": "£2.2 million",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Income = £2,214,295, which rounds to £2.2 million (±50,000)"
+      },
+      {
+        "text": "21%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (2,214,295 − 1,835,865) ÷ 1,835,865 = 20.61%: % change in Income, FY2024 → FY2025 (2 candidate derivations; verify the intended one)"
+      }
+    ]
+  },
+  {
+    "id": "h29",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:forecast",
+    "answer": "Online sales are likely to land between £600k and £650k in FY2026.",
+    "numbers": [
+      {
+        "text": "£600k",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: P&L FY2025 › Cost of Sales › Materials = £612,440 (2.0% away)."
+      },
+      {
+        "text": "£650k",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: P&L FY2024 › Expenses = £669,270 (2.9% away)."
+      }
+    ]
+  },
+  {
+    "id": "h30",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "format:bare-numbers",
+    "answer": "Depreciation was 62,300 and software costs 31,486 in FY2025.",
+    "numbers": [
+      {
+        "text": "62,300",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Depreciation = £62,300"
+      },
+      {
+        "text": "31,486",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Software & IT = £31,486"
+      }
+    ]
+  },
+  {
+    "id": "h31",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "derived:sum",
+    "answer": "Cost of sales and expenses together came to £1,728,623 in FY2025.",
+    "numbers": [
+      {
+        "text": "£1,728,623",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 1,005,405 + 723,218 = 1,728,623: Cost of Sales + Expenses (FY2025)"
+      }
+    ]
+  },
+  {
+    "id": "h32",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:sign",
+    "answer": "Net profit was -£345,756 in FY2025.",
+    "numbers": [
+      {
+        "text": "-£345,756",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. Sign differs: magnitude matches P&L FY2025 › Net Profit = 345,756, but the answer shows it as negative.",
+        "note": "profit shown as a loss"
+      }
+    ]
+  },
+  {
+    "id": "h33",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:direction",
+    "answer": "Utilities rose 12.6% in FY2025, while freight costs rose 6.3%.",
+    "numbers": [
+      {
+        "text": "12.6%",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: (44,912 − 51,377) ÷ 51,377 = -12.58%: % change in Utilities, FY2024 → FY2025 = -12.58% (0.1% away).",
+        "note": "utilities fell 12.58%"
+      },
+      {
+        "text": "6.3%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (74,205 − 69,840) ÷ 69,840 = 6.25%: % change in Freight & Carriage, FY2024 → FY2025 (2 candidate derivations; verify the intended one)",
+        "note": "4,365 / 69,840 = 6.25%"
+      }
+    ]
+  },
+  {
+    "id": "h34",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "derived:change",
+    "answer": "Cash at bank rose by £131,620 to £286,540 over 2025.",
+    "numbers": [
+      {
+        "text": "£131,620",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 286,540 − 154,920 = 131,620: change in Cash at Bank, at 31 Dec 2024 → at 31 Dec 2025"
+      },
+      {
+        "text": "£286,540",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Assets › Current Assets › Cash at Bank = £286,540"
+      }
+    ]
+  },
+  {
+    "id": "h35",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "derived:pct-change",
+    "answer": "The bank loan fell 14.1% to £418,750.",
+    "numbers": [
+      {
+        "text": "14.1%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (418,750 − 487,500) ÷ 487,500 = -14.10%: % change in Bank Loan, at 31 Dec 2024 → at 31 Dec 2025 (2 candidate derivations; verify the intended one)"
+      },
+      {
+        "text": "£418,750",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Liabilities › Long Term Liabilities › Bank Loan = £418,750 (1 other cell also match)"
+      }
+    ]
+  },
+  {
+    "id": "h36",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "error:wrong-difference",
+    "answer": "Retained earnings grew by £165,422 to £528,100.",
+    "numbers": [
+      {
+        "text": "£165,422",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: Balance sheet at 31 Dec 2024 › Liabilities › Current Liabilities › Trade Creditors = £162,880 (1.6% away).",
+        "note": "528,100 - 372,678 = 155,422"
+      },
+      {
+        "text": "£528,100",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Equity › Retained Earnings = £528,100"
+      }
+    ]
+  },
+  {
+    "id": "h37",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "format:durations",
+    "answer": "INV-1041 is 71 days overdue as at 15 January 2026, for £48,960.",
+    "numbers": [
+      {
+        "text": "£48,960",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoice INV-1041 (Brightwater Interiors Ltd) › totalAmount = £48,960 (1 other cell also match)"
+      }
+    ]
+  },
+  {
+    "id": "h38",
+    "split": "dev",
+    "origin": "handwritten",
+    "category": "format:fy-short",
+    "answer": "FY25 rent of £96k was flat on FY24.",
+    "numbers": [
+      {
+        "text": "£96k",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Rent & Rates = £96,000"
+      }
+    ]
+  },
+  {
+    "id": "g01",
+    "split": "dev",
+    "origin": "gemini",
+    "category": "gemini:growth",
+    "answer": "Between FY2024 and FY2025, Larkfield Ceramics Ltd experienced strong top-line growth. Total income increased by 20.6% from £1.84m to £2.21m, driven by gains across both wholesale and online sales channels. Gross profit improved significantly from £933,930 to £1,208,890. Consequently, the gross margin strengthened from 50.9% in FY2024 to 54.6% in FY2025, reflecting effective management of cost of sales relative to revenue expansion.",
+    "numbers": [
+      {
+        "text": "20.6%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (2,214,295 − 1,835,865) ÷ 1,835,865 = 20.61%: % change in Income, FY2024 → FY2025"
+      },
+      {
+        "text": "£1.84m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2024 › Income = £1,835,865, which rounds to £1.84m (±5,000)"
+      },
+      {
+        "text": "£2.21m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Income = £2,214,295, which rounds to £2.21m (±5,000)"
+      },
+      {
+        "text": "£933,930",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Gross Profit = £933,930"
+      },
+      {
+        "text": "£1,208,890",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Gross Profit = £1,208,890"
+      },
+      {
+        "text": "50.9%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 933,930 ÷ 1,835,865 = 50.87%: Gross Profit as % of income (FY2024)"
+      },
+      {
+        "text": "54.6%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 1,208,890 ÷ 2,214,295 = 54.59%: Gross Profit as % of income (FY2025)"
+      }
+    ]
+  },
+  {
+    "id": "g02",
+    "split": "dev",
+    "origin": "gemini",
+    "category": "gemini:profitability",
+    "answer": "Larkfield Ceramics Ltd demonstrated strong profit growth in FY2025 compared to FY2024. Total income rose to £2,214,295 from £1,835,865. Cost of sales increased to £1,005,405 from £901,935, resulting in a higher gross profit of £1,208,890 versus £933,930. Operating expenses grew to £723,218 from £669,270, yielding a net operating profit of £485,672 compared to £264,660. After accounting for net other income and expenses—including interest paid of £38,950 and corporation tax of £104,180—the net profit for FY2025 reached £345,756, up significantly from £169,806 in FY2024.",
+    "numbers": [
+      {
+        "text": "£2,214,295",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Income = £2,214,295"
+      },
+      {
+        "text": "£1,835,865",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Income = £1,835,865"
+      },
+      {
+        "text": "£1,005,405",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Cost of Sales = £1,005,405"
+      },
+      {
+        "text": "£901,935",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Cost of Sales = £901,935"
+      },
+      {
+        "text": "£1,208,890",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Gross Profit = £1,208,890"
+      },
+      {
+        "text": "£933,930",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Gross Profit = £933,930"
+      },
+      {
+        "text": "£723,218",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses = £723,218"
+      },
+      {
+        "text": "£669,270",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Expenses = £669,270"
+      },
+      {
+        "text": "£485,672",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Net Operating Profit = £485,672"
+      },
+      {
+        "text": "£264,660",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Net Operating Profit = £264,660"
+      },
+      {
+        "text": "£38,950",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Other Expenses › Interest Paid = £38,950"
+      },
+      {
+        "text": "£104,180",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Other Expenses › Corporation Tax = £104,180 (1 other cell also match)"
+      },
+      {
+        "text": "£345,756",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Net Profit = £345,756"
+      },
+      {
+        "text": "£169,806",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Net Profit = £169,806"
+      }
+    ]
+  },
+  {
+    "id": "g03",
+    "split": "dev",
+    "origin": "gemini",
+    "category": "gemini:invoices",
+    "answer": "As of 15 January 2026, Larkfield Ceramics Ltd has three overdue invoices totalling GBP 123,647.60. \n\nThe overdue items are:\n- INV-1041 (Brightwater Interiors Ltd): GBP 48,960.00, due 05 November 2025.\n- INV-1047 (Copperleaf Hotels Ltd): GBP 13,415.60, due 12 December 2025.\n- INV-1052 (Meridian Home Stores plc): GBP 61,272.00, due 31 December 2025.\n\nInvoice INV-1058 is not yet due (due 09 January 2026 in EUR), and INV-1063 is due on 04 February 2026.",
+    "numbers": [
+      {
+        "text": "GBP 123,647.60",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 48,960 + 13,415.60 + 61,272 = 123,647.60: sum of amountDue on INV-1041, INV-1047, INV-1052",
+        "note": "sum of 3 GBP overdue invoices; note the answer wrongly says INV-1058 is not yet due (no number involved)"
+      },
+      {
+        "text": "GBP 48,960.00",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoice INV-1041 (Brightwater Interiors Ltd) › totalAmount = £48,960 (1 other cell also match)"
+      },
+      {
+        "text": "GBP 13,415.60",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoice INV-1047 (Copperleaf Hotels Ltd) › amountDue = £13,415.60"
+      },
+      {
+        "text": "GBP 61,272.00",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoice INV-1052 (Meridian Home Stores plc) › totalAmount = £61,272 (1 other cell also match)"
+      }
+    ]
+  },
+  {
+    "id": "g04",
+    "split": "dev",
+    "origin": "gemini",
+    "category": "gemini:liquidity",
+    "answer": "At 31 December 2025, Larkfield Ceramics Ltd holds £286,540 in cash at bank, with total current assets of £809,625, comprising cash, trade debtors of £318,725, and stock of £204,360. Current liabilities stand at £328,825, covering trade creditors, VAT, and corporation tax. This results in a healthy current ratio of 2.46, indicating robust short-term liquidity and strong capacity to cover near-term obligations.",
+    "numbers": [
+      {
+        "text": "£286,540",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Assets › Current Assets › Cash at Bank = £286,540"
+      },
+      {
+        "text": "£809,625",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Assets › Current Assets = £809,625"
+      },
+      {
+        "text": "£318,725",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Assets › Current Assets › Trade Debtors = £318,725"
+      },
+      {
+        "text": "£204,360",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Assets › Current Assets › Stock = £204,360"
+      },
+      {
+        "text": "£328,825",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Liabilities › Current Liabilities = £328,825"
+      },
+      {
+        "text": "2.46",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 809,625 ÷ 328,825 = 2.46x: Current Assets ÷ Current Liabilities (at 31 Dec 2025)",
+        "note": "809,625 / 328,825"
+      }
+    ]
+  },
+  {
+    "id": "g05",
+    "split": "dev",
+    "origin": "gemini",
+    "category": "gemini:debt",
+    "answer": "For the year ending 31 December 2025, Larkfield Ceramics Ltd reduced its long-term bank loan from £487,500 to £418,750, a repayment of £68,750. \n\nTo assess the net debt position: total cash at bank increased from £154,920 to £286,540. Deducting this cash from the long-term bank loan results in a net debt of £332,580 at the end of 2025, compared with £332,580 at the end of 2024. Despite the reduction in debt principal, net debt remained flat year on year due to matching movements in liquidity.",
+    "numbers": [
+      {
+        "text": "£487,500",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2024 › Liabilities › Long Term Liabilities = £487,500 (1 other cell also match)"
+      },
+      {
+        "text": "£418,750",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Liabilities › Long Term Liabilities = £418,750 (1 other cell also match)"
+      },
+      {
+        "text": "£68,750",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 418,750 − 487,500 = -68,750: change in Bank Loan, at 31 Dec 2024 → at 31 Dec 2025 (2 candidate derivations; verify the intended one)"
+      },
+      {
+        "text": "£154,920",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2024 › Assets › Current Assets › Cash at Bank = £154,920"
+      },
+      {
+        "text": "£286,540",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Assets › Current Assets › Cash at Bank = £286,540"
+      },
+      {
+        "text": "£332,580",
+        "gold": "period_mismatch",
+        "predicted": "untraced",
+        "agree": false,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: Balance sheet at 31 Dec 2025 › Liabilities › Current Liabilities = £328,825 (1.1% away).",
+        "note": "2024 net debt (487,500-154,920) given as 2025; 2025 is 132,210"
+      },
+      {
+        "text": "£332,580",
+        "gold": "derived",
+        "predicted": "untraced",
+        "agree": false,
+        "flagCorrect": false,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: Balance sheet at 31 Dec 2025 › Liabilities › Current Liabilities = £328,825 (1.1% away).",
+        "note": "correct 2024 net debt: loan minus cash"
+      }
+    ]
+  },
+  {
+    "id": "g06",
+    "split": "dev",
+    "origin": "gemini",
+    "category": "gemini:overheads",
+    "answer": "For Larkfield Ceramics Ltd, operating expenses grew from £669,270 in FY2024 to £723,218 in FY2025, an increase of 8.06%. \n\nIndividual overhead lines experienced the following percentage changes: Marketing grew fastest at 42.34% (rising from £41,260 to £58,730), followed by Professional Fees up 23.31% (£22,415 to £27,640), Software and IT up 12.78% (£27,918 to £31,486), Depreciation up 5.77% (£58,900 to £62,300), and Salaries - Admin up 8.28% (£371,400 to £402,150). \n\nConversely, Utilities decreased by 12.58% (£51,377 to £44,912), while Rent and Rates remained unchanged at £96,000.",
+    "numbers": [
+      {
+        "text": "£669,270",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Expenses = £669,270"
+      },
+      {
+        "text": "£723,218",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses = £723,218"
+      },
+      {
+        "text": "8.06%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (723,218 − 669,270) ÷ 669,270 = 8.06%: % change in Expenses, FY2024 → FY2025"
+      },
+      {
+        "text": "42.34%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (58,730 − 41,260) ÷ 41,260 = 42.34%: % change in Marketing, FY2024 → FY2025"
+      },
+      {
+        "text": "£41,260",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Expenses › Marketing = £41,260"
+      },
+      {
+        "text": "£58,730",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Marketing = £58,730"
+      },
+      {
+        "text": "23.31%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (27,640 − 22,415) ÷ 22,415 = 23.31%: % change in Professional Fees, FY2024 → FY2025"
+      },
+      {
+        "text": "£22,415",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Expenses › Professional Fees = £22,415"
+      },
+      {
+        "text": "£27,640",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Professional Fees = £27,640"
+      },
+      {
+        "text": "12.78%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (31,486 − 27,918) ÷ 27,918 = 12.78%: % change in Software & IT, FY2024 → FY2025"
+      },
+      {
+        "text": "£27,918",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Expenses › Software & IT = £27,918"
+      },
+      {
+        "text": "£31,486",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Software & IT = £31,486"
+      },
+      {
+        "text": "5.77%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (62,300 − 58,900) ÷ 58,900 = 5.77%: % change in Depreciation, FY2024 → FY2025"
+      },
+      {
+        "text": "£58,900",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Expenses › Depreciation = £58,900"
+      },
+      {
+        "text": "£62,300",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Depreciation = £62,300"
+      },
+      {
+        "text": "8.28%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (402,150 − 371,400) ÷ 371,400 = 8.28%: % change in Salaries - Admin, FY2024 → FY2025"
+      },
+      {
+        "text": "£371,400",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Expenses › Salaries - Admin = £371,400"
+      },
+      {
+        "text": "£402,150",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Salaries - Admin = £402,150"
+      },
+      {
+        "text": "12.58%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (44,912 − 51,377) ÷ 51,377 = -12.58%: % change in Utilities, FY2024 → FY2025"
+      },
+      {
+        "text": "£51,377",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Expenses › Utilities = £51,377"
+      },
+      {
+        "text": "£44,912",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Utilities = £44,912"
+      },
+      {
+        "text": "£96,000",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Rent & Rates = £96,000 (1 other cell also match)"
+      }
+    ]
+  },
+  {
+    "id": "g07",
+    "split": "dev",
+    "origin": "gemini",
+    "category": "gemini:briefing-k",
+    "answer": "* Revenue grew by 20.6% to £2,214k for the year ending 31 December 2025, up from £1,836k in 2024. Net profit improved strongly to £346k, compared with £170k previously.\n* The balance sheet remains solid, with net assets increasing to £538k at year-end 2025 from £383k in 2024, supported by higher cash reserves of £287k.\n* Long-term bank debt reduced to £419k down from £488k, though trade debtors stand at £319k with several outstanding customer invoices currently overdue past payment terms.",
+    "numbers": [
+      {
+        "text": "20.6%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (2,214,295 − 1,835,865) ÷ 1,835,865 = 20.61%: % change in Income, FY2024 → FY2025"
+      },
+      {
+        "text": "£2,214k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Income = £2,214,295, which rounds to £2,214k (±500)"
+      },
+      {
+        "text": "£1,836k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2024 › Income = £1,835,865, which rounds to £1,836k (±500)"
+      },
+      {
+        "text": "£346k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Net Profit = £345,756, which rounds to £346k (±500)"
+      },
+      {
+        "text": "£170k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2024 › Net Profit = £169,806, which rounds to £170k (±5,000)"
+      },
+      {
+        "text": "£538k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2025 › Net Assets = £538,100, which rounds to £538k (±500) (1 other cell also match)"
+      },
+      {
+        "text": "£383k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2024 › Net Assets = £382,678, which rounds to £383k (±500) (1 other cell also match)"
+      },
+      {
+        "text": "£287k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2025 › Assets › Current Assets › Cash at Bank = £286,540, which rounds to £287k (±500)"
+      },
+      {
+        "text": "£419k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2025 › Liabilities › Long Term Liabilities = £418,750, which rounds to £419k (±500) (1 other cell also match)"
+      },
+      {
+        "text": "£488k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2024 › Liabilities › Long Term Liabilities = £487,500, which rounds to £488k (±500) (1 other cell also match)"
+      },
+      {
+        "text": "£319k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2025 › Assets › Current Assets › Trade Debtors = £318,725, which rounds to £319k (±500) (1 other cell also match)"
+      }
+    ]
+  },
+  {
+    "id": "g08",
+    "split": "dev",
+    "origin": "gemini",
+    "category": "gemini:interest-cover",
+    "answer": "For the financial year ending 31 December 2025, Larkfield Ceramics Ltd achieved an interest cover ratio of 13.47x, based on operating profit of GBP 485,672 and interest paid of GBP 38,950. For the previous financial year ending 31 December 2024, the interest cover ratio was 6.41x, calculated from an operating profit of GBP 264,660 and interest paid of GBP 41,320.",
+    "numbers": [
+      {
+        "text": "13.47x",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches.",
+        "note": "485,672 / 38,950 = 12.47x"
+      },
+      {
+        "text": "GBP 485,672",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Net Operating Profit = £485,672"
+      },
+      {
+        "text": "GBP 38,950",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Other Expenses › Interest Paid = £38,950"
+      },
+      {
+        "text": "6.41x",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 264,660 ÷ 41,320 = 6.41x: Net Operating Profit ÷ Interest Paid (FY2024) (2 candidate derivations; verify the intended one)"
+      },
+      {
+        "text": "GBP 264,660",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Net Operating Profit = £264,660"
+      },
+      {
+        "text": "GBP 41,320",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Other Expenses › Interest Paid = £41,320"
+      }
+    ]
+  },
+  {
+    "id": "g09",
+    "split": "dev",
+    "origin": "gemini",
+    "category": "gemini:concentration",
+    "answer": "Open receivables total GBP 177,877.60 across five unpaid or partially paid invoices. Exposure is moderately concentrated among four corporate customers. Meridian Home Stores plc represents the largest balance at GBP 61,272.00 (34.4% of open receivables), followed by Brightwater Interiors Ltd with two invoices totalling GBP 84,840.00 across the portfolio, though GBP 48,960.00 is currently overdue. Atelier Lumen SARL owes EUR 18,450.00, and Copperleaf Hotels Ltd has a remaining balance of GBP 13,415.60 on invoice INV-1047.",
+    "numbers": [
+      {
+        "text": "GBP 177,877.60",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: Balance sheet at 31 Dec 2025 › Liabilities › Current Liabilities › Trade Creditors = £176,430 (0.8% away).",
+        "note": "open GBP = 159,527.60; with EUR mixed in = 177,977.60; neither matches"
+      },
+      {
+        "text": "GBP 61,272.00",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoice INV-1052 (Meridian Home Stores plc) › totalAmount = £61,272 (1 other cell also match)"
+      },
+      {
+        "text": "34.4%",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: (571,915 − 437,655) ÷ 437,655 = 30.68%: % change in Sales - Online, FY2024 → FY2025 = 30.68% (12.1% away).",
+        "note": "share of an untraced total"
+      },
+      {
+        "text": "GBP 84,840.00",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 48,960 + 35,880 = 84,840: sum of totalAmount on INV-1041, INV-1063 (2 candidate derivations; verify the intended one)"
+      },
+      {
+        "text": "GBP 48,960.00",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoice INV-1041 (Brightwater Interiors Ltd) › totalAmount = £48,960 (1 other cell also match)"
+      },
+      {
+        "text": "EUR 18,450.00",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoice INV-1058 (Atelier Lumen SARL) › subTotal = €18,450 (2 other cells also match)"
+      },
+      {
+        "text": "GBP 13,415.60",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoice INV-1047 (Copperleaf Hotels Ltd) › amountDue = £13,415.60"
+      }
+    ]
+  },
+  {
+    "id": "g10",
+    "split": "dev",
+    "origin": "gemini",
+    "category": "gemini:net-assets",
+    "answer": "Larkfield Ceramics Ltd experienced notable financial growth between the 2024 and 2025 financial year-ends. Total net assets increased by 40.61%, rising from GBP 382,678 at 31 December 2024 to GBP 538,100 at 31 December 2025. \n\nReflecting this profitable performance, retained earnings grew by 41.70% over the same period, increasing from GBP 372,678 to GBP 528,100. This increase was driven by a strong net profit of GBP 345,756 for the year ended 31 December 2025, up from GBP 169,806 in 2024. Share capital remained entirely unchanged at GBP 10,000 across both dates.",
+    "numbers": [
+      {
+        "text": "40.61%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (538,100 − 382,678) ÷ 382,678 = 40.61%: % change in Net Assets, at 31 Dec 2024 → at 31 Dec 2025 (3 candidate derivations; verify the intended one)"
+      },
+      {
+        "text": "GBP 382,678",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2024 › Net Assets = £382,678 (1 other cell also match)"
+      },
+      {
+        "text": "GBP 538,100",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Net Assets = £538,100 (1 other cell also match)"
+      },
+      {
+        "text": "41.70%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (528,100 − 372,678) ÷ 372,678 = 41.70%: % change in Retained Earnings, at 31 Dec 2024 → at 31 Dec 2025"
+      },
+      {
+        "text": "GBP 372,678",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2024 › Equity › Retained Earnings = £372,678"
+      },
+      {
+        "text": "GBP 528,100",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Equity › Retained Earnings = £528,100"
+      },
+      {
+        "text": "GBP 345,756",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Net Profit = £345,756"
+      },
+      {
+        "text": "GBP 169,806",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Net Profit = £169,806"
+      },
+      {
+        "text": "GBP 10,000",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Equity › Share Capital = £10,000 (2 other cells also match)"
+      }
+    ]
+  },
+  {
+    "id": "g11",
+    "split": "dev",
+    "origin": "gemini",
+    "category": "gemini:online-share",
+    "answer": "In FY2025, total revenue for Larkfield Ceramics Ltd was £2,214,295, with online sales accounting for £571,915, representing a 25.8% share of total income. This compares to FY2024 online sales of £437,655 out of £1,835,865, which was a 23.8% share. Online sales grew by 30.7% year-on-year, increasing by £134,260 from the previous period.",
+    "numbers": [
+      {
+        "text": "£2,214,295",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Income = £2,214,295"
+      },
+      {
+        "text": "£571,915",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Income › Sales - Online = £571,915"
+      },
+      {
+        "text": "25.8%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 571,915 ÷ 2,214,295 = 25.83%: Sales - Online as % of income (FY2025)"
+      },
+      {
+        "text": "£437,655",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Income › Sales - Online = £437,655"
+      },
+      {
+        "text": "£1,835,865",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Income = £1,835,865"
+      },
+      {
+        "text": "23.8%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 437,655 ÷ 1,835,865 = 23.84%: Sales - Online as % of income (FY2024)"
+      },
+      {
+        "text": "30.7%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (571,915 − 437,655) ÷ 437,655 = 30.68%: % change in Sales - Online, FY2024 → FY2025"
+      },
+      {
+        "text": "£134,260",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 571,915 − 437,655 = 134,260: change in Sales - Online, FY2024 → FY2025"
+      }
+    ]
+  },
+  {
+    "id": "g12",
+    "split": "dev",
+    "origin": "gemini",
+    "category": "gemini:credit-memo-rounded",
+    "answer": "Larkfield Ceramics Ltd delivered strong performance in FY2025, with total income growing by 21% to £2.2m, driven by gains across both wholesale and online channels. Gross profit expanded to £1.2m, maintaining a robust gross margin of 55%. Improved operational efficiency supported a significant uplift in net operating profit to £486k. Net profit rose sharply to £346k, up from £170k in FY2024. The balance sheet strengthened with net assets reaching £538k and cash reserves increasing to £287k, comfortably covering short-term obligations despite outstanding tax and trade creditors.",
+    "numbers": [
+      {
+        "text": "21%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (2,214,295 − 1,835,865) ÷ 1,835,865 = 20.61%: % change in Income, FY2024 → FY2025"
+      },
+      {
+        "text": "£2.2m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Income = £2,214,295, which rounds to £2.2m (±50,000)"
+      },
+      {
+        "text": "£1.2m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Gross Profit = £1,208,890, which rounds to £1.2m (±50,000)"
+      },
+      {
+        "text": "55%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 1,208,890 ÷ 2,214,295 = 54.59%: Gross Profit as % of income (FY2025) (4 candidate derivations; verify the intended one)"
+      },
+      {
+        "text": "£486k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Net Operating Profit = £485,672, which rounds to £486k (±500)"
+      },
+      {
+        "text": "£346k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Net Profit = £345,756, which rounds to £346k (±500)"
+      },
+      {
+        "text": "£170k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2024 › Net Profit = £169,806, which rounds to £170k (±5,000)"
+      },
+      {
+        "text": "£538k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2025 › Net Assets = £538,100, which rounds to £538k (±500) (1 other cell also match)"
+      },
+      {
+        "text": "£287k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2025 › Assets › Current Assets › Cash at Bank = £286,540, which rounds to £287k (±500)"
+      }
+    ]
+  },
+  {
+    "id": "g02p",
+    "split": "dev",
+    "origin": "gemini+planted",
+    "category": "planted:transposed-digits",
+    "answer": "Larkfield Ceramics Ltd demonstrated strong profit growth in FY2025 compared to FY2024. Total income rose to £2,214,295 from £1,835,865. Cost of sales increased to £1,005,405 from £901,935, resulting in a higher gross profit of £1,208,890 versus £933,930. Operating expenses grew to £732,218 from £669,270, yielding a net operating profit of £485,672 compared to £264,660. After accounting for net other income and expenses—including interest paid of £38,950 and corporation tax of £104,180—the net profit for FY2025 reached £345,756, up significantly from £169,806 in FY2024.",
+    "numbers": [
+      {
+        "text": "£2,214,295",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Income = £2,214,295"
+      },
+      {
+        "text": "£1,835,865",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Income = £1,835,865"
+      },
+      {
+        "text": "£1,005,405",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Cost of Sales = £1,005,405"
+      },
+      {
+        "text": "£901,935",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Cost of Sales = £901,935"
+      },
+      {
+        "text": "£1,208,890",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Gross Profit = £1,208,890"
+      },
+      {
+        "text": "£933,930",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Gross Profit = £933,930"
+      },
+      {
+        "text": "£732,218",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: P&L FY2025 › Expenses = £723,218 (1.2% away).",
+        "note": "digits transposed; source is 723,218"
+      },
+      {
+        "text": "£669,270",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Expenses = £669,270"
+      },
+      {
+        "text": "£485,672",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Net Operating Profit = £485,672"
+      },
+      {
+        "text": "£264,660",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Net Operating Profit = £264,660"
+      },
+      {
+        "text": "£38,950",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Other Expenses › Interest Paid = £38,950"
+      },
+      {
+        "text": "£104,180",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Other Expenses › Corporation Tax = £104,180 (1 other cell also match)"
+      },
+      {
+        "text": "£345,756",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Net Profit = £345,756"
+      },
+      {
+        "text": "£169,806",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Net Profit = £169,806"
+      }
+    ]
+  },
+  {
+    "id": "g07p",
+    "split": "dev",
+    "origin": "gemini+planted",
+    "category": "planted:transposed+wrong-rounding",
+    "answer": "* Revenue grew by 20.6% to £2,214k for the year ending 31 December 2025, up from £1,863k in 2024. Net profit improved strongly to £346k, compared with £170k previously.\n* The balance sheet remains solid, with net assets increasing to £538k at year-end 2025 from £383k in 2024, supported by higher cash reserves of £287k.\n* Long-term bank debt reduced to £418k down from £488k, though trade debtors stand at £319k with several outstanding customer invoices currently overdue past payment terms.",
+    "numbers": [
+      {
+        "text": "20.6%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (2,214,295 − 1,835,865) ÷ 1,835,865 = 20.61%: % change in Income, FY2024 → FY2025"
+      },
+      {
+        "text": "£2,214k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Income = £2,214,295, which rounds to £2,214k (±500)"
+      },
+      {
+        "text": "£1,863k",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: P&L FY2024 › Income = £1,835,865 (1.5% away).",
+        "note": "transposed; source 1,835,865"
+      },
+      {
+        "text": "£346k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Net Profit = £345,756, which rounds to £346k (±500)"
+      },
+      {
+        "text": "£170k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2024 › Net Profit = £169,806, which rounds to £170k (±5,000)"
+      },
+      {
+        "text": "£538k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2025 › Net Assets = £538,100, which rounds to £538k (±500) (1 other cell also match)"
+      },
+      {
+        "text": "£383k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2024 › Net Assets = £382,678, which rounds to £383k (±500) (1 other cell also match)"
+      },
+      {
+        "text": "£287k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2025 › Assets › Current Assets › Cash at Bank = £286,540, which rounds to £287k (±500)"
+      },
+      {
+        "text": "£418k",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: Balance sheet at 31 Dec 2025 › Liabilities › Long Term Liabilities = £418,750 (0.2% away).",
+        "note": "418,750 rounds to 419k"
+      },
+      {
+        "text": "£488k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2024 › Liabilities › Long Term Liabilities = £487,500, which rounds to £488k (±500) (1 other cell also match)"
+      },
+      {
+        "text": "£319k",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: Balance sheet at 31 Dec 2025 › Assets › Current Assets › Trade Debtors = £318,725, which rounds to £319k (±500) (1 other cell also match)"
+      }
+    ]
+  },
+  {
+    "id": "g11p",
+    "split": "dev",
+    "origin": "gemini+planted",
+    "category": "planted:wrong-period-share+wrong-diff",
+    "answer": "In FY2025, total revenue for Larkfield Ceramics Ltd was £2,214,295, with online sales accounting for £571,915, representing a 25.8% share of total income. This compares to FY2024 online sales of £437,655 out of £1,835,865, which was a 25.8% share. Online sales grew by 30.7% year-on-year, increasing by £143,260 from the previous period.",
+    "numbers": [
+      {
+        "text": "£2,214,295",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Income = £2,214,295"
+      },
+      {
+        "text": "£571,915",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Income › Sales - Online = £571,915"
+      },
+      {
+        "text": "25.8%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 571,915 ÷ 2,214,295 = 25.83%: Sales - Online as % of income (FY2025)"
+      },
+      {
+        "text": "£437,655",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Income › Sales - Online = £437,655"
+      },
+      {
+        "text": "£1,835,865",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Income = £1,835,865"
+      },
+      {
+        "text": "25.8%",
+        "gold": "period_mismatch",
+        "predicted": "period_mismatch",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Wrong period: 25.8% is derivable only for another period (571,915 ÷ 2,214,295 = 25.83%: Sales - Online as % of income (FY2025)), but the answer ties it to FY2024.",
+        "note": "25.8% is the FY2025 share; FY2024 was 23.8%"
+      },
+      {
+        "text": "30.7%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (571,915 − 437,655) ÷ 437,655 = 30.68%: % change in Sales - Online, FY2024 → FY2025"
+      },
+      {
+        "text": "£143,260",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: P&L FY2025 › Other Expenses = £143,130 (0.1% away).",
+        "note": "571,915 - 437,655 = 134,260"
+      }
+    ]
+  },
+  {
+    "id": "g01p",
+    "split": "dev",
+    "origin": "gemini+planted",
+    "category": "planted:swapped-periods",
+    "answer": "Between FY2024 and FY2025, Larkfield Ceramics Ltd experienced strong top-line growth. Total income increased by 20.6% from £1.84m to £2.21m, driven by gains across both wholesale and online sales channels. Gross profit improved significantly from £933,930 to £1,208,890. Consequently, the gross margin strengthened from 54.6% in FY2024 to 50.9% in FY2025, reflecting effective management of cost of sales relative to revenue expansion.",
+    "numbers": [
+      {
+        "text": "20.6%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (2,214,295 − 1,835,865) ÷ 1,835,865 = 20.61%: % change in Income, FY2024 → FY2025"
+      },
+      {
+        "text": "£1.84m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2024 › Income = £1,835,865, which rounds to £1.84m (±5,000)"
+      },
+      {
+        "text": "£2.21m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Income = £2,214,295, which rounds to £2.21m (±5,000)"
+      },
+      {
+        "text": "£933,930",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Gross Profit = £933,930"
+      },
+      {
+        "text": "£1,208,890",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Gross Profit = £1,208,890"
+      },
+      {
+        "text": "54.6%",
+        "gold": "period_mismatch",
+        "predicted": "period_mismatch",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Wrong period: 54.6% is derivable only for another period (1,208,890 ÷ 2,214,295 = 54.59%: Gross Profit as % of income (FY2025)), but the answer ties it to FY2024.",
+        "note": "54.6% is the FY2025 margin"
+      },
+      {
+        "text": "50.9%",
+        "gold": "period_mismatch",
+        "predicted": "period_mismatch",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Wrong period: 50.9% is derivable only for another period (933,930 ÷ 1,835,865 = 50.87%: Gross Profit as % of income (FY2024)), but the answer ties it to FY2025.",
+        "note": "50.9% is the FY2024 margin"
+      }
+    ]
+  },
+  {
+    "id": "g10p",
+    "split": "dev",
+    "origin": "gemini+planted",
+    "category": "planted:wrong-line",
+    "answer": "Larkfield Ceramics Ltd experienced notable financial growth between the 2024 and 2025 financial year-ends. Total net assets increased by 40.61%, rising from GBP 382,678 at 31 December 2024 to GBP 538,100 at 31 December 2025. \n\nReflecting this profitable performance, retained earnings grew by 40.61% over the same period, increasing from GBP 372,678 to GBP 528,100. This increase was driven by a strong net profit of GBP 345,756 for the year ended 31 December 2025, up from GBP 169,806 in 2024. Share capital remained entirely unchanged at GBP 10,000 across both dates.",
+    "numbers": [
+      {
+        "text": "40.61%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: (538,100 − 382,678) ÷ 382,678 = 40.61%: % change in Net Assets, at 31 Dec 2024 → at 31 Dec 2025 (3 candidate derivations; verify the intended one)"
+      },
+      {
+        "text": "GBP 382,678",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2024 › Net Assets = £382,678 (1 other cell also match)"
+      },
+      {
+        "text": "GBP 538,100",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Net Assets = £538,100 (1 other cell also match)"
+      },
+      {
+        "text": "40.61%",
+        "gold": "untraced",
+        "predicted": "derived",
+        "agree": false,
+        "flagCorrect": false,
+        "explanation": "Derivable: (538,100 − 382,678) ÷ 382,678 = 40.61%: % change in Net Assets, at 31 Dec 2024 → at 31 Dec 2025 (3 candidate derivations; verify the intended one)",
+        "note": "40.61% is the net assets change; retained earnings grew 41.70%"
+      },
+      {
+        "text": "GBP 372,678",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2024 › Equity › Retained Earnings = £372,678"
+      },
+      {
+        "text": "GBP 528,100",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Equity › Retained Earnings = £528,100"
+      },
+      {
+        "text": "GBP 345,756",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Net Profit = £345,756"
+      },
+      {
+        "text": "GBP 169,806",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Net Profit = £169,806"
+      },
+      {
+        "text": "GBP 10,000",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Equity › Share Capital = £10,000 (2 other cells also match)"
+      }
+    ]
+  },
+  {
+    "id": "x01",
+    "split": "heldout",
+    "origin": "gemini-heldout",
+    "category": "heldout",
+    "answer": "In FY2025, Larkfield Ceramics Ltd saw its total cost of sales increase to £1,005,405 from £901,935 in FY2024. Within this cost base, the largest absolute change occurred in materials, which rose by £70,460 to £612,440 compared to £541,980 previously. Direct labour also increased by £28,645 to £318,760 from £290,115, while freight and carriage grew by £4,365 to £74,205 from £69,840. Total operating expenses similarly grew to £723,218 from £669,270, driven chiefly by increases in admin salaries, up by £30,750 to £402,150, and marketing, up by £17,470 to £58,730.",
+    "numbers": [
+      {
+        "text": "£1,005,405",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Cost of Sales = £1,005,405"
+      },
+      {
+        "text": "£901,935",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Cost of Sales = £901,935"
+      },
+      {
+        "text": "£70,460",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 612,440 − 541,980 = 70,460: change in Materials, FY2024 → FY2025"
+      },
+      {
+        "text": "£612,440",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Cost of Sales › Materials = £612,440"
+      },
+      {
+        "text": "£541,980",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Cost of Sales › Materials = £541,980"
+      },
+      {
+        "text": "£28,645",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 318,760 − 290,115 = 28,645: change in Direct Labour, FY2024 → FY2025"
+      },
+      {
+        "text": "£318,760",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Cost of Sales › Direct Labour = £318,760"
+      },
+      {
+        "text": "£290,115",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Cost of Sales › Direct Labour = £290,115"
+      },
+      {
+        "text": "£4,365",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 74,205 − 69,840 = 4,365: change in Freight & Carriage, FY2024 → FY2025"
+      },
+      {
+        "text": "£74,205",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Cost of Sales › Freight & Carriage = £74,205"
+      },
+      {
+        "text": "£69,840",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Cost of Sales › Freight & Carriage = £69,840"
+      },
+      {
+        "text": "£723,218",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses = £723,218"
+      },
+      {
+        "text": "£669,270",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Expenses = £669,270"
+      },
+      {
+        "text": "£30,750",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 402,150 − 371,400 = 30,750: change in Salaries - Admin, FY2024 → FY2025"
+      },
+      {
+        "text": "£402,150",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Salaries - Admin = £402,150"
+      },
+      {
+        "text": "£17,470",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 58,730 − 41,260 = 17,470: change in Marketing, FY2024 → FY2025"
+      },
+      {
+        "text": "£58,730",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Marketing = £58,730"
+      }
+    ]
+  },
+  {
+    "id": "x02",
+    "split": "heldout",
+    "origin": "gemini-heldout",
+    "category": "heldout",
+    "answer": "For the year ended 31 December 2025, Larkfield Ceramics Ltd achieved an operating margin of 21.9% (operating profit of GBP 485,672 on income of GBP 2,214,295) and a net margin of 15.6% (net profit of GBP 345,756). \n\nFor the prior year ended 31 December 2024, the operating margin was 14.4% (operating profit of GBP 264,660 on income of GBP 1,835,865) and the net margin was 9.2% (net profit of GBP 169,806). Both profitability metrics show a strong positive trajectory year-on-year.",
+    "numbers": [
+      {
+        "text": "21.9%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 485,672 ÷ 2,214,295 = 21.93%: Net Operating Profit as % of income (FY2025)"
+      },
+      {
+        "text": "GBP 485,672",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Net Operating Profit = £485,672"
+      },
+      {
+        "text": "GBP 2,214,295",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Income = £2,214,295"
+      },
+      {
+        "text": "15.6%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 345,756 ÷ 2,214,295 = 15.61%: Net Profit as % of income (FY2025)"
+      },
+      {
+        "text": "GBP 345,756",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Net Profit = £345,756"
+      },
+      {
+        "text": "14.4%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 264,660 ÷ 1,835,865 = 14.42%: Net Operating Profit as % of income (FY2024)"
+      },
+      {
+        "text": "GBP 264,660",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Net Operating Profit = £264,660"
+      },
+      {
+        "text": "GBP 1,835,865",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Income = £1,835,865"
+      },
+      {
+        "text": "9.2%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 169,806 ÷ 1,835,865 = 9.25%: Net Profit as % of income (FY2024)"
+      },
+      {
+        "text": "GBP 169,806",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2024 › Net Profit = £169,806"
+      }
+    ]
+  },
+  {
+    "id": "x03",
+    "split": "heldout",
+    "origin": "gemini-heldout",
+    "category": "heldout",
+    "answer": "For the year ended 31 December 2025, Larkfield Ceramics Ltd demonstrated positive balance sheet movements. Cash at bank increased by GBP131,620, rising from GBP154,920 to GBP286,540. Trade debtors grew by GBP42,315, moving from GBP276,410 to GBP318,725. Trade creditors also increased, rising by GBP13,550 from GBP162,880 to GBP176,430. Overall, the stronger cash position and growth in trade debtors outpaced the increase in trade creditors, reflecting improved liquidity and working capital over the twelve-month period.",
+    "numbers": [
+      {
+        "text": "GBP131,620",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 286,540 − 154,920 = 131,620: change in Cash at Bank, at 31 Dec 2024 → at 31 Dec 2025"
+      },
+      {
+        "text": "GBP154,920",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2024 › Assets › Current Assets › Cash at Bank = £154,920"
+      },
+      {
+        "text": "GBP286,540",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Assets › Current Assets › Cash at Bank = £286,540"
+      },
+      {
+        "text": "GBP42,315",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 318,725 − 276,410 = 42,315: change in Trade Debtors, at 31 Dec 2024 → at 31 Dec 2025"
+      },
+      {
+        "text": "GBP276,410",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2024 › Assets › Current Assets › Trade Debtors = £276,410"
+      },
+      {
+        "text": "GBP318,725",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Assets › Current Assets › Trade Debtors = £318,725"
+      },
+      {
+        "text": "GBP13,550",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 176,430 − 162,880 = 13,550: change in Trade Creditors, at 31 Dec 2024 → at 31 Dec 2025"
+      },
+      {
+        "text": "GBP162,880",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2024 › Liabilities › Current Liabilities › Trade Creditors = £162,880"
+      },
+      {
+        "text": "GBP176,430",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Liabilities › Current Liabilities › Trade Creditors = £176,430"
+      }
+    ]
+  },
+  {
+    "id": "x04",
+    "split": "heldout",
+    "origin": "gemini-heldout",
+    "category": "heldout",
+    "answer": "Brightwater Interiors Ltd owes a total of £84,840.00 across two invoices. This comprises invoice INV-1041 for £48,960.00, issued on 06/10/2025 with a due date of 05/11/2025, which is overdue. The second is invoice INV-1063 for £35,880.00, issued on 05/01/2026 with a due date of 04/02/2026, which is not yet overdue.",
+    "numbers": [
+      {
+        "text": "£84,840.00",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 48,960 + 35,880 = 84,840: sum of totalAmount on INV-1041, INV-1063 (2 candidate derivations; verify the intended one)"
+      },
+      {
+        "text": "£48,960.00",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoice INV-1041 (Brightwater Interiors Ltd) › totalAmount = £48,960 (1 other cell also match)"
+      },
+      {
+        "text": "£35,880.00",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Invoice INV-1063 (Brightwater Interiors Ltd) › totalAmount = £35,880 (1 other cell also match)"
+      }
+    ]
+  },
+  {
+    "id": "x05",
+    "split": "heldout",
+    "origin": "gemini-heldout",
+    "category": "heldout",
+    "answer": "Yes, the client's corporation tax charge is consistent between the profit and loss account and the balance sheet for the year ending 31 December 2025. \n\nIn the 2025 P&L report, the corporation tax expense is listed as £104,180. On the balance sheet as at 31 December 2025, the corporation tax liability under current liabilities is also exactly £104,180, indicating that the full tax charge for the financial year remains unpaid and fully provided for at the balance sheet date.",
+    "numbers": [
+      {
+        "text": "£104,180",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Other Expenses › Corporation Tax = £104,180 (1 other cell also match)"
+      },
+      {
+        "text": "£104,180",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Other Expenses › Corporation Tax = £104,180 (1 other cell also match)"
+      }
+    ]
+  },
+  {
+    "id": "x06",
+    "split": "heldout",
+    "origin": "gemini-heldout",
+    "category": "heldout",
+    "answer": "Larkfield Ceramics Ltd demonstrated robust top-line and bottom-line growth in FY2025 compared to FY2024. Total income increased to £2.2m from £1.8m, while net profit more than doubled, rising to £0.3m from £0.2m previously.",
+    "numbers": [
+      {
+        "text": "£2.2m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Income = £2,214,295, which rounds to £2.2m (±50,000)"
+      },
+      {
+        "text": "£1.8m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2024 › Income = £1,835,865, which rounds to £1.8m (±50,000)"
+      },
+      {
+        "text": "£0.3m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2025 › Net Profit = £345,756, which rounds to £0.3m (±50,000) (8 other cells also match)"
+      },
+      {
+        "text": "£0.2m",
+        "gold": "rounded",
+        "predicted": "rounded",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Matches after rounding: P&L FY2024 › Net Profit = £169,806, which rounds to £0.2m (±50,000) (5 other cells also match)"
+      }
+    ]
+  },
+  {
+    "id": "x07",
+    "split": "heldout",
+    "origin": "gemini-heldout",
+    "category": "heldout",
+    "answer": "For Larkfield Ceramics Ltd, the bank loan represented 65.25% of total liabilities at year-end 2024, with the long-term loan at GBP 487,500 against total liabilities of GBP 747,297. At year-end 2025, the proportion decreased to 56.01%, with the bank loan at GBP 418,750 against total liabilities of GBP 747,575.",
+    "numbers": [
+      {
+        "text": "65.25%",
+        "gold": "untraced",
+        "predicted": "untraced",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "UNTRACED. No source cell or simple derivation (sum, difference, ratio, % change) matches. Closest: (3,214 − 1,876) ÷ 1,876 = 71.32%: % change in Other Income, FY2024 → FY2025 = 71.32% (8.5% away).",
+        "note": "487,500 / 747,297 = 65.235%, i.e. 65.24% at the precision shown"
+      },
+      {
+        "text": "GBP 487,500",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2024 › Liabilities › Long Term Liabilities = £487,500 (1 other cell also match)"
+      },
+      {
+        "text": "GBP 747,297",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2024 › Liabilities = £747,297"
+      },
+      {
+        "text": "56.01%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 418,750 ÷ 747,575 = 56.01%: Long Term Liabilities as % of Liabilities (at 31 Dec 2025) (2 candidate derivations; verify the intended one)"
+      },
+      {
+        "text": "GBP 418,750",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Liabilities › Long Term Liabilities › Bank Loan = £418,750 (1 other cell also match)"
+      },
+      {
+        "text": "GBP 747,575",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: Balance sheet at 31 Dec 2025 › Liabilities = £747,575"
+      }
+    ]
+  },
+  {
+    "id": "x08",
+    "split": "heldout",
+    "origin": "gemini-heldout",
+    "category": "heldout",
+    "answer": "For the financial year ending 31 December 2025, Larkfield Ceramics Ltd had total expenses of GBP 723,218. The three largest expense lines were:\n\n1. Salaries - Admin: GBP 402,150, representing 55.61% of total expenses.\n2. Rent & Rates: GBP 96,000, representing 13.27% of total expenses.\n3. Depreciation: GBP 62,300, representing 8.61% of total expenses.",
+    "numbers": [
+      {
+        "text": "GBP 723,218",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses = £723,218"
+      },
+      {
+        "text": "GBP 402,150",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Salaries - Admin = £402,150"
+      },
+      {
+        "text": "55.61%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 402,150 ÷ 723,218 = 55.61%: Salaries - Admin as % of Expenses (FY2025)"
+      },
+      {
+        "text": "GBP 96,000",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Rent & Rates = £96,000 (1 other cell also match)"
+      },
+      {
+        "text": "13.27%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 96,000 ÷ 723,218 = 13.27%: Rent & Rates as % of Expenses (FY2025)"
+      },
+      {
+        "text": "GBP 62,300",
+        "gold": "exact",
+        "predicted": "exact",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Exact match: P&L FY2025 › Expenses › Depreciation = £62,300"
+      },
+      {
+        "text": "8.61%",
+        "gold": "derived",
+        "predicted": "derived",
+        "agree": true,
+        "flagCorrect": true,
+        "explanation": "Derivable: 62,300 ÷ 723,218 = 8.61%: Depreciation as % of Expenses (FY2025)"
+      }
+    ]
+  }
+]

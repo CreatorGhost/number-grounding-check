@@ -1,0 +1,16 @@
+{
+  "name": "number-grounding-check",
+  "version": "0.1.0",
+  "description": "Deterministic checker that every number in an AI assistant's answer traces to the source financial data, plus an eval set and harness.",
+  "license": "MIT",
+  "private": true,
+  "main": "src/grounding.js",
+  "bin": { "number-grounding-check": "src/cli.js" },
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "eval": "node eval/run_eval.js",
+    "baseline": "node eval/run_eval.js --quiet --baseline",
+    "build": "node scripts/make_books.js && node scripts/build_page.js"
+  }
+}
